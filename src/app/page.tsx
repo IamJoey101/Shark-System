@@ -1,66 +1,65 @@
 import Image from "next/image";
-import styles from "./page.module.css";
+import Navbar from "@/components/sections/Navbar";
+import Hero from "@/components/sections/Hero";
+import Features from "@/components/sections/Features";
+import Services from "@/components/sections/Services";
+import Pricing from "@/components/sections/Pricing";
+import Company from "@/components/sections/Company";
+import Resources from "@/components/sections/Resources";
+import Testimonials from "@/components/sections/Testimonials";
+import Contact from "@/components/sections/Contact";
+import Footer from "@/components/sections/Footer";
+
+// Static imports for images
+import blurImg from "@/../public/blur.png";
 
 export default function Home() {
+  const blurPositions = [
+    { x: -73, y: 523 },
+    { x: 2510.63, y: 2244.81 },
+    { x: 946, y: 523 },
+    { x: 974, y: 1357 },
+    { x: -77, y: 1681 },
+    { x: 2632, y: 4129 },
+    { x: 1005, y: 2716 },
+    { x: 2188, y: 4808 },
+    { x: -81, y: 3576 },
+    { x: 969, y: 4173 },
+  ];
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <Navbar />
+      <main style={{ minHeight: "100vh", position: "relative", overflowX: "hidden", width: "100%" }}>
+        {/* Absolute Background Blur Images */}
+        {blurPositions.map((pos, idx) => (
+          <div
+            key={idx}
+            style={{
+              position: "absolute",
+              left: `${pos.x}px`,
+              top: `${pos.y}px`,
+              pointerEvents: "none",
+              zIndex: 0,
+            }}
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <Image src={blurImg} alt="" />
+          </div>
+        ))}
+        
+        {/* Main Content Sections */}
+        <div style={{ position: "relative", zIndex: 1 }}>
+          <Hero />
+          <Features />
+          <Services />
+          <Pricing />
+          <Company />
+          <Resources />
+          <Testimonials />
+          <Contact />
         </div>
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }

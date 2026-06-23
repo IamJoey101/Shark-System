@@ -19,10 +19,9 @@ export default function Navbar() {
   const { contextSafe } = useGSAP({ scope: containerRef });
 
   const navLinks = [
-    { name: "Services", href: "#services" },
-    { name: "Use Cases", href: "#use-cases" },
-    { name: "Pricing", href: "#pricing" },
     { name: "Company", href: "#company" },
+    { name: "Services", href: "#services" },
+    { name: "Pricing", href: "#pricing" },
     { name: "Resources", href: "#resources" },
   ];
 
@@ -198,7 +197,7 @@ export default function Navbar() {
           z-index: 1000;
           display: flex;
           align-items: center;
-          padding: 8px 5% 0;
+          padding: 16px 5% 0;
         }
 
         .navbar-content {

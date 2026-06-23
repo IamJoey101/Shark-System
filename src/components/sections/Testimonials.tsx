@@ -13,21 +13,21 @@ import avatar5 from "@/../public/avatars/avatar5.png";
 export default function Testimonials() {
   const testimonials = [
     {
-      quote: "We map your manual workflows, identify every repetitive task, and eliminate them with custom ...",
-      name: "Financial Manager",
-      company: "Brewberg Inc",
+      quote: "Shark Systems completely overhauled our lead generation process. The automation they built saves us 15 hours a week.",
+      name: "Chukwudi N.",
+      company: "Real Estate Founder",
       avatar: avatar3,
     },
     {
-      quote: "We map your manual workflows, identify every repetitive task, and eliminate them with custom ...",
-      name: "CEO",
-      company: "Kano Trade",
+      quote: "Our e-commerce store was struggling with slow load times. Since they rebuilt it, our sales have been growing steadily.",
+      name: "Aisha F.",
+      company: "Retail Director",
       avatar: avatar4,
     },
     {
-      quote: "We map your manual workflows, identify every repetitive task, and eliminate them with custom ...",
-      name: "CMO",
-      company: "Rifflux",
+      quote: "Finally a tech team that understands business goals. They didn't just build a website, they built a machine that brings us clients.",
+      name: "Tunde O.",
+      company: "Consulting Partner",
       avatar: avatar5,
     },
   ];
@@ -64,7 +64,7 @@ export default function Testimonials() {
           <span className="blue-gradient-text">Who moves fast</span>
         </h2>
         <p className="testimonials-subtitle">
-          We map your manual workflows, identify every repetitive task, and
+          See what our early partners are saying about the systems we've built for them.
         </p>
 
         {/* Testimonials Grid */}
@@ -147,7 +147,6 @@ export default function Testimonials() {
           display: flex;
           flex-direction: column;
           flex: 1;
-          height: 178px;
           min-width: 0;
           text-align: left;
         }

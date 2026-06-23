@@ -50,10 +50,10 @@ export default function Home() {
         {/* Main Content Sections */}
         <div style={{ position: "relative", zIndex: 1 }}>
           <Hero />
+          <Company />
           <Features />
           <Services />
           <Pricing />
-          <Company />
           <Resources />
           <Testimonials />
           <Contact />

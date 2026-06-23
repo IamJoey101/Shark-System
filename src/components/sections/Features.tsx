@@ -76,8 +76,8 @@ export default function Features() {
   ];
 
   const stats = [
-    { value: 30, suffix: "k+", label: "Business Served" },
-    { value: 97, suffix: "%", label: "Client Retention Rate" },
+    { value: 12, suffix: "+", label: "Active Projects" },
+    { value: 100, suffix: "%", label: "Commitment" },
     { value: 48, suffix: "h", label: "Average First Delivery" },
     { value: 8, suffix: "", label: "Core Services" },
   ];

@@ -46,18 +46,6 @@ export default function Hero() {
                 View Services
               </a>
             </div>
-            
-            {/* Social Proof Group */}
-            <div className="social-proof-container">
-              <div className="avatar-group">
-                <Image src={avatar1} alt="Customer" width={32} height={32} className="avatar-circle" style={{ objectFit: 'cover' }} />
-                <Image src={avatar2} alt="Customer" width={32} height={32} className="avatar-circle" style={{ objectFit: 'cover' }} />
-                <Image src={avatar3} alt="Customer" width={32} height={32} className="avatar-circle" style={{ objectFit: 'cover' }} />
-              </div>
-              <span className="social-proof-text">
-                Loved by <strong style={{ color: "#3e9ef0" }}>30K+</strong> happy customers
-              </span>
-            </div>
           </div>
         </motion.div>
 
@@ -122,7 +110,7 @@ export default function Hero() {
           right: 5%;
           filter: blur(140px);
           opacity: 0.3;
-          z-index: 1000;
+          z-index: 0;
         }
 
         .hero-glow-3 {
@@ -130,14 +118,14 @@ export default function Hero() {
           left: 5%;
           filter: blur(180px);
           opacity: 0.25;
-          z-index: 1000;
+          z-index: 0;
         }
 
         .hero-container {
           width: 100%;
           max-width: 1200px;
           margin: 0 auto;
-          margn-top: 10px;
+          margin-top: 10px;
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -171,7 +159,7 @@ export default function Hero() {
 
         .hero-action-row {
           display: flex;
-          flex-direction: column !important;
+          flex-direction: column;
           align-items: center;
           justify-content: center;
           gap: 24px;
@@ -208,26 +196,6 @@ export default function Hero() {
         .hero-secondary-btn:hover {
           background: rgba(255, 255, 255, 0.05);
           border-color: rgba(255, 255, 255, 0.4);
-        }
-
-        .social-proof-container {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-        }
-
-        .avatar-group {
-          display: flex;
-          align-items: center;
-        }
-
-        .avatar-circle {
-          width: 32px;
-          height: 32px;
-          border-radius: 50%;
-          border: 2px solid #0b0b0b;
-          object-fit: cover;
-          margin-right: -10px;
         }
 
         .social-proof-text {

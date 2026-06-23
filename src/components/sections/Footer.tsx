@@ -7,7 +7,7 @@ import sharkLogoFooter from "@/../public/sharkLogoFooter.png";
 
 export default function Footer() {
   const serviceLinks = [
-    { name: "Website design", href: "#services" },
+    { name: "Website Design", href: "#services" },
     { name: "Landing Pages", href: "#services" },
     { name: "AI Chatbots", href: "#services" },
     { name: "E-Commerce Platforms", href: "#services" },
@@ -16,23 +16,19 @@ export default function Footer() {
   ];
 
   const resourceLinks = [
-    { name: "About Us", href: "#company" },
-    { name: "Our Mission", href: "#company" },
-    { name: "The Team", href: "#company" },
-    { name: "Careers", href: "#company" },
-    { name: "90-Day Roadmap", href: "#resources" },
-    { name: "Client Case", href: "#resources" },
-    { name: "Website design", href: "#services" },
+    { name: "Automation Guide", href: "#resources" },
+    { name: "Notion OS", href: "#resources" },
+    { name: "90-Day Framework", href: "#resources" },
+    { name: "Blog", href: "#" },
+    { name: "Case Studies", href: "#" },
   ];
 
   const companyLinks = [
-    { name: "Automation Guide", href: "#resources" },
-    { name: "Notion OS", href: "#resources" },
-    { name: "Template", href: "#resources" },
-    { name: "WhatsApp Automation", href: "#services" },
-    { name: "90-Day Framework", href: "#resources" },
-    { name: "Blog", href: "#resources" },
-    { name: "Blog", href: "#resources" },
+    { name: "About Us", href: "#company" },
+    { name: "Our Mission", href: "#company" },
+    { name: "The Team", href: "#company" },
+    { name: "Careers", href: "#" },
+    { name: "Contact", href: "#contact" },
   ];
 
   return (

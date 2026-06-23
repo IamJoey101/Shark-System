@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Shark Systems" }],
   creator: "Shark Systems",
   publisher: "Shark Systems",
+  metadataBase: new URL("https://sharksystems.com"),
   formatDetection: {
     email: false,
     address: false,

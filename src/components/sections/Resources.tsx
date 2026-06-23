@@ -54,9 +54,9 @@ export default function Resources() {
               <GlowCard className="resource-card">
                 <div className="card-top">
                   <span className="resource-tag">{res.tag}</span>
-                  <button className="download-btn" aria-label="Download Resource">
+                  <a href="#contact" className="download-btn" aria-label="Request Access">
                     <Download size={14} color="#e0f1ff" />
-                  </button>
+                  </a>
                 </div>
                 <h3 className="card-title">{res.title}</h3>
                 <p className="card-desc">{res.desc}</p>

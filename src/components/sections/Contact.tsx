@@ -5,13 +5,38 @@ import SectionPill from "../ui/SectionPill";
 import { motion } from "framer-motion";
 
 export default function Contact() {
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) {
-      alert(`Success! We will contact you at ${email}`);
-      setEmail("");
+    if (!name || !email || !message) return;
+    
+    setLoading(true);
+    setStatus("idle");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+
+      if (res.ok) {
+        setStatus("success");
+        setName("");
+        setEmail("");
+        setMessage("");
+      } else {
+        setStatus("error");
+      }
+    } catch (err) {
+      setStatus("error");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -24,27 +49,68 @@ export default function Contact() {
           <SectionPill icon="✉">Contact Us</SectionPill>
         </div>
 
-        {/* Input Bar */}
-        <motion.form
-          className="contact-form"
-          onSubmit={handleSubmit}
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+        {/* Form Container */}
+        <motion.div
+          className="contact-form-wrapper"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <input
-            type="email"
-            placeholder="Email"
-            className="contact-input"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-          <button type="submit" className="contact-submit-btn">
-            Submit
-          </button>
-        </motion.form>
+          <div className="contact-info">
+            <h3 className="contact-heading">Let's talk about your project</h3>
+            <p className="contact-text">
+              Ready to automate your workflows or build a high-performance website? 
+              Fill out the form, or reach us directly at:
+            </p>
+            <a href="mailto:hello@sharksystems.com" className="contact-email-link">
+              hello@sharksystems.com
+            </a>
+          </div>
+
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <div className="form-group">
+              <input
+                type="text"
+                placeholder="Your Name"
+                className="contact-input"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
+            </div>
+            <div className="form-group">
+              <input
+                type="email"
+                placeholder="Your Email"
+                className="contact-input"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
+            <div className="form-group">
+              <textarea
+                placeholder="Tell us about your project..."
+                className="contact-textarea"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                required
+                rows={4}
+              />
+            </div>
+            <button type="submit" className="contact-submit-btn" disabled={loading}>
+              {loading ? "Sending..." : "Send Message"}
+            </button>
+            
+            {status === "success" && (
+              <p className="form-status success">Message sent successfully! We'll be in touch.</p>
+            )}
+            {status === "error" && (
+              <p className="form-status error">Something went wrong. Please try emailing us directly.</p>
+            )}
+          </form>
+        </motion.div>
       </div>
 
       <style jsx global>{`
@@ -80,88 +146,154 @@ export default function Contact() {
           margin-bottom: 40px;
         }
 
-        .contact-form {
+        .contact-form-wrapper {
           width: 100%;
-          max-width: 500px;
-          height: 60px;
-          background: #111111;
-          border: 1px solid rgba(62, 158, 240, 0.6);
-          box-shadow: 0 0 24px rgba(62, 158, 240, 0.25);
-          border-radius: 50px;
-          display: flex;
-          align-items: center;
-          padding: 6px 6px 6px 24px;
+          max-width: 900px;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 60px;
+          align-items: flex-start;
+          background: rgba(17, 17, 17, 0.4);
+          border: 1px solid rgba(255, 255, 255, 0.05);
+          border-radius: 24px;
+          padding: 48px;
           backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
-          transition: all 0.3s ease;
-          gap: 8px;
         }
 
-        .contact-form:focus-within {
-          box-shadow:
-            0 0 30px 4px rgba(62, 158, 240, 0.35),
-            0 0 0 1px rgba(9, 79, 255, 0.3);
-          border-color: var(--brand-blue);
+        .contact-info {
+          display: flex;
+          flex-direction: column;
         }
 
-        .contact-input {
-          flex-grow: 1;
-          background: none;
-          border: none;
+        .contact-heading {
+          font-size: 32px;
+          font-weight: 800;
+          line-height: 1.2;
+          color: var(--text-primary);
+          margin-bottom: 16px;
+        }
+
+        .contact-text {
+          font-size: 14px;
+          color: var(--text-secondary);
+          line-height: 1.6;
+          margin-bottom: 24px;
+        }
+
+        .contact-email-link {
+          font-size: 18px;
+          font-weight: 600;
+          color: var(--brand-blue);
+          text-decoration: underline;
+          text-underline-offset: 4px;
+          transition: color 0.3s ease;
+        }
+
+        .contact-email-link:hover {
+          color: #ffffff;
+        }
+
+        .contact-form {
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+          width: 100%;
+        }
+
+        .form-group {
+          width: 100%;
+        }
+
+        .contact-input,
+        .contact-textarea {
+          width: 100%;
+          background: rgba(255, 255, 255, 0.03);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 12px;
+          padding: 16px 20px;
           color: var(--text-primary);
           font-family: var(--font-inter), sans-serif;
           font-size: 14px;
           outline: none;
+          transition: all 0.3s ease;
         }
 
-        .contact-input::placeholder {
-          color: var(--brand-blue);
+        .contact-textarea {
+          resize: vertical;
+          min-height: 120px;
+        }
+
+        .contact-input:focus,
+        .contact-textarea:focus {
+          border-color: var(--brand-blue);
+          box-shadow: 0 0 0 1px var(--brand-blue);
+          background: rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-input::placeholder,
+        .contact-textarea::placeholder {
+          color: rgba(255, 255, 255, 0.3);
         }
 
         .contact-submit-btn {
           background: var(--brand-blue);
           color: #ffffff;
           border: none;
-          border-radius: 50px;
-          height: 46px;
-          min-width: 100px;
-          padding: 0 24px;
+          border-radius: 12px;
+          padding: 16px 24px;
           font-family: var(--font-inter), sans-serif;
-          font-size: 13px;
+          font-size: 15px;
           font-weight: 700;
           cursor: pointer;
           transition: all 0.3s ease;
-          flex-shrink: 0;
-          letter-spacing: 0.01em;
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
 
-        .contact-submit-btn:hover {
+        .contact-submit-btn:hover:not(:disabled) {
           background: #5aabf5;
-          box-shadow: 0 0 18px rgba(62, 158, 240, 0.5);
-          transform: translateY(-1px);
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(62, 158, 240, 0.3);
         }
 
-        .contact-submit-btn:active {
-          transform: translateY(0);
+        .contact-submit-btn:disabled {
+          opacity: 0.7;
+          cursor: not-allowed;
+        }
+
+        .form-status {
+          font-size: 13px;
+          text-align: center;
+          margin-top: 8px;
+          font-weight: 500;
+        }
+
+        .form-status.success {
+          color: #4ade80;
+        }
+
+        .form-status.error {
+          color: #f87171;
+        }
+
+        @media (max-width: 992px) {
+          .contact-form-wrapper {
+            grid-template-columns: 1fr;
+            gap: 40px;
+            padding: 32px;
+          }
         }
 
         @media (max-width: 576px) {
-          .contact-form {
-            height: auto;
-            border-radius: 20px;
-            flex-direction: column;
-            padding: 16px;
-            gap: 16px;
+          .contact-form-wrapper {
+            padding: 24px;
+            border-radius: 16px;
           }
 
-          .contact-input {
-            width: 100%;
-            padding: 8px 0;
-            text-align: center;
-          }
-
-          .contact-submit-btn {
-            width: 100%;
+          .contact-heading {
+            font-size: 28px;
           }
         }
       `}</style>

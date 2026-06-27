@@ -97,62 +97,63 @@ export default function Hero() {
           </a>
           <a href="#services" className="btn-outline">View Services</a>
         </motion.div>
-
-        {/* ── Infinite Marquee Gallery strip ── */}
-        <motion.div
-          className="hero-gallery-wrapper"
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="marquee-track">
-            {/* First Set */}
-            <div className="marquee-content">
-              {serviceImages.map((img, idx) => (
-                <div key={`set1-${idx}`} className={`gallery-card ${idx % 2 === 0 ? "stagger-down" : "stagger-up"}`}>
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    fill
-                    sizes="(max-width: 768px) 80vw, 33vw"
-                    className="gallery-img"
-                    priority={idx < 2}
-                  />
-                  <div className="gallery-label" style={{ borderColor: img.color }}>
-                    <span className="gallery-dot" style={{ background: img.color }} />
-                    <span style={{ color: img.color }}>{img.label}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-            {/* Duplicated Set for infinite scroll */}
-            <div className="marquee-content" aria-hidden="true">
-              {serviceImages.map((img, idx) => (
-                <div key={`set2-${idx}`} className={`gallery-card ${idx % 2 === 0 ? "stagger-down" : "stagger-up"}`}>
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    fill
-                    sizes="(max-width: 768px) 80vw, 33vw"
-                    className="gallery-img"
-                    priority={false}
-                  />
-                  <div className="gallery-label" style={{ borderColor: img.color }}>
-                    <span className="gallery-dot" style={{ background: img.color }} />
-                    <span style={{ color: img.color }}>{img.label}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
       </div>
+
+      {/* ── Infinite Marquee Gallery strip ── */}
+      <motion.div
+        className="hero-gallery-wrapper"
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <div className="marquee-track">
+          {/* First Set */}
+          <div className="marquee-content">
+            {serviceImages.map((img, idx) => (
+              <div key={`set1-${idx}`} className={`gallery-card ${idx % 2 === 0 ? "stagger-down" : "stagger-up"}`}>
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="(max-width: 768px) 80vw, 33vw"
+                  className="gallery-img"
+                  priority={idx < 2}
+                />
+                <div className="gallery-label" style={{ borderColor: img.color }}>
+                  <span className="gallery-dot" style={{ background: img.color }} />
+                  <span style={{ color: img.color }}>{img.label}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          {/* Duplicated Set for infinite scroll */}
+          <div className="marquee-content" aria-hidden="true">
+            {serviceImages.map((img, idx) => (
+              <div key={`set2-${idx}`} className={`gallery-card ${idx % 2 === 0 ? "stagger-down" : "stagger-up"}`}>
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="(max-width: 768px) 80vw, 33vw"
+                  className="gallery-img"
+                  priority={false}
+                />
+                <div className="gallery-label" style={{ borderColor: img.color }}>
+                  <span className="gallery-dot" style={{ background: img.color }} />
+                  <span style={{ color: img.color }}>{img.label}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </motion.div>
 
       <style jsx global>{`
         .hero {
           position: relative;
           min-height: 100vh;
           display: flex;
+          flex-direction: column;
           align-items: center;
           justify-content: center;
           background-color: #05050f;
@@ -268,13 +269,11 @@ export default function Hero() {
         /* ── Infinite Marquee Gallery ── */
         .hero-gallery-wrapper {
           width: 100vw;
-          max-width: 100%;
+          max-width: 100vw;
           overflow: hidden;
           margin-top: 40px;
           padding: 40px 0 20px;
           position: relative;
-          left: 50%;
-          transform: translateX(-50%);
         }
 
         /* Fading edges for marquee */
@@ -321,7 +320,7 @@ export default function Hero() {
         /* Each card is a positioned image frame */
         .gallery-card {
           position: relative;
-          width: 280px;
+          width: 380px;
           border-radius: 16px;
           overflow: hidden;
           border: 1px solid rgba(255, 255, 255, 0.09);

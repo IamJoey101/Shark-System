@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import SectionPill from "../ui/SectionPill";
 import { motion } from "framer-motion";
 
 export default function Contact() {
@@ -14,7 +13,6 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !email || !message) return;
-    
     setLoading(true);
     setStatus("idle");
 
@@ -24,16 +22,13 @@ export default function Contact() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, message }),
       });
-
       if (res.ok) {
         setStatus("success");
-        setName("");
-        setEmail("");
-        setMessage("");
+        setName(""); setEmail(""); setMessage("");
       } else {
         setStatus("error");
       }
-    } catch (err) {
+    } catch {
       setStatus("error");
     } finally {
       setLoading(false);
@@ -42,275 +37,368 @@ export default function Contact() {
 
   return (
     <section className="contact-section" id="contact">
-      {/* Background glow */}
-      <div className="contact-container">
-        {/* Section Pill */}
-        <div className="pill-wrapper">
-          <SectionPill icon="✉">Contact Us</SectionPill>
-        </div>
+      <div className="contact-glow-teal" />
+      <div className="contact-glow-purple" />
 
-        {/* Form Container */}
+      <div className="contact-container">
+        {/* Left: info */}
         <motion.div
-          className="contact-form-wrapper"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          className="contact-info"
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
         >
-          <div className="contact-info">
-            <h3 className="contact-heading">Let's talk about your project</h3>
-            <p className="contact-text">
-              Ready to automate your workflows or build a high-performance website? 
-              Fill out the form, or reach us directly at:
-            </p>
-            <a href="mailto:hello@sharksystems.com" className="contact-email-link">
-              hello@sharksystems.com
-            </a>
+          <span className="section-pill-premium" style={{ marginBottom: "28px", display: "inline-flex" }}>✉ &nbsp;Contact Us</span>
+
+          <h2 className="contact-heading font-display">
+            Ready to<br />
+            <span className="gradient-teal-purple">Launch?</span>
+          </h2>
+
+          <p className="contact-body">
+            Tell us about your project. Start building the future together.
+          </p>
+
+          <div className="contact-email-block">
+            <div className="email-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="2" y="4" width="16" height="12" rx="2" stroke="#00f5d4" strokeWidth="1.3"/>
+                <path d="M2 7l8 5 8-5" stroke="#00f5d4" strokeWidth="1.3" strokeLinecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <p className="email-label">Email us directly</p>
+              <a href="mailto:hello@sharksystems.io" className="email-link">hello@sharksystems.io</a>
+            </div>
           </div>
 
-          <form className="contact-form" onSubmit={handleSubmit}>
+          <div className="contact-detail-block">
+            <div className="detail-item">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="8" r="6" stroke="#94a3b8" strokeWidth="1.2"/>
+                <path d="M8 5v3l2 2" stroke="#94a3b8" strokeWidth="1.2" strokeLinecap="round"/>
+              </svg>
+              <span>Response within 24 hours</span>
+            </div>
+            <div className="detail-item">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M13 11.5c0 .83-.25 1.62-.75 2.18C11.75 14.25 10 15 8 15s-3.75-.75-4.25-1.32C3.25 13.12 3 12.33 3 11.5c0-2.5 2.24-4.5 5-4.5s5 2 5 4.5z" stroke="#94a3b8" strokeWidth="1.2"/>
+                <circle cx="8" cy="5" r="2.5" stroke="#94a3b8" strokeWidth="1.2"/>
+              </svg>
+              <span>Free initial consultation</span>
+            </div>
+            <div className="detail-item">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 2L2 5v6l6 3 6-3V5L8 2z" stroke="#94a3b8" strokeWidth="1.2" strokeLinejoin="round"/>
+                <path d="M2 5l6 3m0 0l6-3M8 8v6" stroke="#94a3b8" strokeWidth="1.2" strokeLinecap="round"/>
+              </svg>
+              <span>Milestone-based billing</span>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Right: form */}
+        <motion.form
+          className="contact-form"
+          onSubmit={handleSubmit}
+          initial={{ opacity: 0, x: 30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+        >
+          <div className="form-row">
             <div className="form-group">
-              <label htmlFor="name" className="contact-label">Full Name</label>
+              <label htmlFor="cnt-name" className="form-label">Full Name</label>
               <input
-                id="name"
+                id="cnt-name"
                 type="text"
                 placeholder="e.g. John Doe"
-                className="contact-input"
+                className="form-input"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
               />
             </div>
             <div className="form-group">
-              <label htmlFor="email" className="contact-label">Email Address</label>
+              <label htmlFor="cnt-email" className="form-label">Email Address</label>
               <input
-                id="email"
+                id="cnt-email"
                 type="email"
-                placeholder="e.g. john@company.com"
-                className="contact-input"
+                placeholder="john@company.com"
+                className="form-input"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
             </div>
-            <div className="form-group">
-              <label htmlFor="message" className="contact-label">Project Details</label>
-              <textarea
-                id="message"
-                placeholder="Tell us about your goals, timelines, and budget..."
-                className="contact-textarea"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                required
-                rows={4}
-              />
-            </div>
-            <button type="submit" className="contact-submit-btn" disabled={loading}>
-              {loading ? "Sending..." : "Send Message"}
-            </button>
-            
-            {status === "success" && (
-              <p className="form-status success">Message sent successfully! We'll be in touch.</p>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="cnt-msg" className="form-label">Project Details</label>
+            <textarea
+              id="cnt-msg"
+              placeholder="Tell us about your goals, timeline, and budget..."
+              className="form-input form-textarea"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              required
+              rows={5}
+            />
+          </div>
+
+          <button type="submit" className="form-submit" disabled={loading}>
+            {loading ? (
+              <>
+                <span className="spinner" />
+                Sending...
+              </>
+            ) : (
+              <>
+                Send Message
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M2 8h12M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </>
             )}
-            {status === "error" && (
-              <p className="form-status error">Something went wrong. Please try emailing us directly.</p>
-            )}
-          </form>
-        </motion.div>
+          </button>
+
+          {status === "success" && (
+            <p className="form-feedback success">✓ Message sent! We&apos;ll be in touch within 24 hours.</p>
+          )}
+          {status === "error" && (
+            <p className="form-feedback error">✕ Something went wrong. Email us directly at hello@sharksystems.io</p>
+          )}
+        </motion.form>
       </div>
 
       <style jsx global>{`
         .contact-section {
           position: relative;
-          padding: 80px 0 120px 0;
-          background-color: transparent;
-          display: flex;
-          justify-content: center;
-          align-items: center;
+          padding: 120px 0;
+          background: #05050f;
           overflow: hidden;
         }
 
-        .contact-glow {
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          width: 150px;
-          height: 150px;
-          opacity: 0.15;
+        .contact-glow-teal {
+          position: absolute; width: 500px; height: 500px; border-radius: 50%;
+          background: rgba(0,245,212,0.06); filter: blur(100px);
+          top: -100px; left: -100px; pointer-events: none;
+        }
+        .contact-glow-purple {
+          position: absolute; width: 400px; height: 400px; border-radius: 50%;
+          background: rgba(168,85,247,0.06); filter: blur(100px);
+          bottom: -50px; right: -50px; pointer-events: none;
         }
 
         .contact-container {
           width: 90%;
-          max-width: 800px;
-          display: flex;
-          flex-direction: column;
+          max-width: 1100px;
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: 1fr 1.4fr;
+          gap: 80px;
           align-items: center;
+          position: relative;
           z-index: 10;
         }
 
-        .pill-wrapper {
-          margin-bottom: 40px;
-        }
-
-        .contact-form-wrapper {
-          width: 100%;
-          max-width: 900px;
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 60px;
-          align-items: flex-start;
-          background: rgba(17, 17, 17, 0.4);
-          border: 1px solid rgba(255, 255, 255, 0.05);
-          border-radius: 24px;
-          padding: 48px;
-          backdrop-filter: blur(12px);
-        }
-
-        .contact-info {
-          display: flex;
-          flex-direction: column;
-        }
+        /* Info side */
+        .contact-info { display: flex; flex-direction: column; }
 
         .contact-heading {
-          font-size: 32px;
-          font-weight: 800;
-          line-height: 1.2;
-          color: var(--text-primary);
+          font-size: clamp(36px, 5vw, 60px);
+          font-weight: 900;
+          line-height: 1.1;
+          color: #f1f5f9;
+          text-transform: uppercase;
+          letter-spacing: -0.01em;
           margin-bottom: 16px;
         }
 
-        .contact-text {
-          font-size: 14px;
-          color: var(--text-secondary);
-          line-height: 1.6;
-          margin-bottom: 24px;
+        .contact-body {
+          font-size: 15px;
+          color: #94a3b8;
+          line-height: 1.7;
+          margin-bottom: 36px;
         }
 
-        .contact-email-link {
-          font-size: 18px;
-          font-weight: 600;
-          color: var(--brand-blue);
-          text-decoration: underline;
-          text-underline-offset: 4px;
-          transition: color 0.3s ease;
-        }
-
-        .contact-email-link:hover {
-          color: #ffffff;
-        }
-
-        .contact-form {
+        .contact-email-block {
           display: flex;
-          flex-direction: column;
-          gap: 20px;
-          width: 100%;
-        }
-
-        .form-group {
-          width: 100%;
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
-        }
-
-        .contact-label {
-          font-size: 12px;
-          font-weight: 600;
-          color: rgba(255, 255, 255, 0.85);
-          margin-left: 4px;
-        }
-
-        .contact-input,
-        .contact-textarea {
-          width: 100%;
-          background: rgba(255, 255, 255, 0.03);
-          border: 1px solid rgba(255, 255, 255, 0.1);
+          align-items: center;
+          gap: 14px;
+          background: rgba(0,245,212,0.05);
+          border: 1px solid rgba(0,245,212,0.12);
           border-radius: 12px;
           padding: 16px 20px;
-          color: var(--text-primary);
-          font-family: var(--font-inter), sans-serif;
-          font-size: 14px;
-          outline: none;
-          transition: all 0.3s ease;
+          margin-bottom: 28px;
         }
 
-        .contact-textarea {
-          resize: vertical;
-          min-height: 120px;
-        }
-
-        .contact-input:focus,
-        .contact-textarea:focus {
-          border-color: var(--brand-blue);
-          box-shadow: 0 0 0 1px var(--brand-blue);
-          background: rgba(255, 255, 255, 0.05);
-        }
-
-        .contact-input::placeholder,
-        .contact-textarea::placeholder {
-          color: rgba(255, 255, 255, 0.3);
-        }
-
-        .contact-submit-btn {
-          background: var(--brand-blue);
-          color: #ffffff;
-          border: none;
-          border-radius: 12px;
-          padding: 16px 24px;
-          font-family: var(--font-inter), sans-serif;
-          font-size: 15px;
-          font-weight: 700;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          width: 100%;
+        .email-icon {
+          width: 40px; height: 40px;
+          background: rgba(0,245,212,0.08);
+          border-radius: 10px;
           display: flex;
           align-items: center;
           justify-content: center;
+          flex-shrink: 0;
         }
 
-        .contact-submit-btn:hover:not(:disabled) {
-          background: #5aabf5;
-          transform: translateY(-2px);
-          box-shadow: 0 4px 12px rgba(62, 158, 240, 0.3);
-        }
-
-        .contact-submit-btn:disabled {
-          opacity: 0.7;
-          cursor: not-allowed;
-        }
-
-        .form-status {
-          font-size: 13px;
-          text-align: center;
-          margin-top: 8px;
+        .email-label {
+          font-size: 11px;
+          color: #64748b;
           font-weight: 500;
+          margin-bottom: 3px;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
         }
 
-        .form-status.success {
-          color: #4ade80;
+        .email-link {
+          font-size: 14px;
+          font-weight: 700;
+          color: #00f5d4;
+          text-decoration: none;
+          transition: color 0.2s ease;
+        }
+        .email-link:hover { color: #fff; }
+
+        .contact-detail-block {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
         }
 
-        .form-status.error {
+        .detail-item {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 13px;
+          color: #64748b;
+        }
+
+        /* Form side */
+        .contact-form {
+          background: #0e0e20;
+          border: 1px solid rgba(255,255,255,0.07);
+          border-radius: 20px;
+          padding: 40px 36px;
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .form-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+
+        .form-group {
+          display: flex;
+          flex-direction: column;
+          gap: 7px;
+        }
+
+        .form-label {
+          font-size: 11.5px;
+          font-weight: 600;
+          color: #94a3b8;
+          letter-spacing: 0.03em;
+        }
+
+        .form-input {
+          background: rgba(255,255,255,0.03);
+          border: 1px solid rgba(255,255,255,0.09);
+          border-radius: 10px;
+          padding: 14px 16px;
+          color: #f1f5f9;
+          font-family: var(--font-body);
+          font-size: 14px;
+          outline: none;
+          transition: border-color 0.25s ease, box-shadow 0.25s ease;
+          width: 100%;
+        }
+
+        .form-input:focus {
+          border-color: rgba(0,245,212,0.5);
+          box-shadow: 0 0 0 3px rgba(0,245,212,0.08);
+          background: rgba(0,245,212,0.03);
+        }
+
+        .form-input::placeholder { color: #334155; }
+
+        .form-textarea {
+          resize: vertical;
+          min-height: 130px;
+          line-height: 1.6;
+        }
+
+        .form-submit {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          width: 100%;
+          padding: 16px 24px;
+          background: linear-gradient(135deg, #00f5d4 0%, #a855f7 100%);
+          color: #000;
+          font-family: var(--font-body);
+          font-size: 15px;
+          font-weight: 800;
+          border: none;
+          border-radius: 10px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          letter-spacing: 0.01em;
+        }
+
+        .form-submit:hover:not(:disabled) {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 30px rgba(0,245,212,0.25);
+          filter: brightness(1.1);
+        }
+
+        .form-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+
+        .spinner {
+          width: 16px; height: 16px;
+          border: 2px solid rgba(0,0,0,0.2);
+          border-top-color: #000;
+          border-radius: 50%;
+          animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .form-feedback {
+          font-size: 13px;
+          font-weight: 500;
+          text-align: center;
+          padding: 12px;
+          border-radius: 8px;
+        }
+
+        .form-feedback.success {
+          color: #00f5d4;
+          background: rgba(0,245,212,0.08);
+          border: 1px solid rgba(0,245,212,0.2);
+        }
+
+        .form-feedback.error {
           color: #f87171;
+          background: rgba(248,113,113,0.08);
+          border: 1px solid rgba(248,113,113,0.2);
         }
 
         @media (max-width: 992px) {
-          .contact-form-wrapper {
-            grid-template-columns: 1fr;
-            gap: 40px;
-            padding: 32px;
-          }
+          .contact-container { grid-template-columns: 1fr; gap: 48px; }
         }
 
-        @media (max-width: 576px) {
-          .contact-form-wrapper {
-            padding: 24px;
-            border-radius: 16px;
-          }
-
-          .contact-heading {
-            font-size: 28px;
-          }
+        @media (max-width: 768px) {
+          .contact-section { padding: 80px 0; }
+          .contact-heading { font-size: 36px; }
+          .contact-form { padding: 28px 22px; }
+          .form-row { grid-template-columns: 1fr; }
         }
       `}</style>
     </section>

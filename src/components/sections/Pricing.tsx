@@ -1,125 +1,152 @@
 "use client";
 
 import React from "react";
-import SectionPill from "../ui/SectionPill";
-import ButtonWhite from "../ui/ButtonWhite";
-import GlowCard from "../ui/GlowCard";
 import { Check } from "lucide-react";
 import { motion } from "framer-motion";
 
-export default function Pricing() {
-  const tiers = [
-    {
-      name: "Starter",
-      description: "For solo businesses and SMEs getting their digital foundation right.",
-      price: "₦250k",
-      bullets: [
-        "Landing Page or 5-page Business Website",
-        "Mobile-responsive & SEO-optimised",
-        "Contact form with email notification",
-        "Loom walkthrough on delivery",
-        "1 round of revisions included",
-        "Milestone billing (50% upfront)",
-      ],
-      highlighted: false,
-    },
-    {
-      name: "Growth",
-      description: "For growing companies that need automation, CRM, and systems—not just a website.",
-      price: "₦500k",
-      bullets: [
-        "Everything in Starter, plus:",
-        "Custom Workflow Automations",
-        "CRM Integration (HubSpot/ActiveCampaign)",
-        "Automated Lead Capture",
-        "3 rounds of revisions included",
-        "Priority Email Support",
-      ],
-      highlighted: true,
-    },
-    {
-      name: "Enterprise",
-      description: "For corporates, large businesses, and diaspora brands with complex digital requirements.",
-      price: "Custom",
-      bullets: [
-        "Everything in Growth, plus:",
-        "Full-Stack Web App Development",
-        "Advanced AI Chatbot Integration",
-        "Complex API & ERP Integrations",
-        "Dedicated Technical Account Manager",
-        "24/7 SLA Support & Maintenance",
-      ],
-      highlighted: false,
-    },
-  ];
+const tiers = [
+  {
+    name: "Starter",
+    description: "For solo businesses and SMEs getting their digital foundation right.",
+    price: "₦250k",
+    priceSuffix: "/ project",
+    note: "Starting from. Final scope quoted per project.",
+    bullets: [
+      "Landing Page or 5-page Business Website",
+      "Mobile-responsive & SEO-optimised",
+      "Contact form with email notification",
+      "Loom walkthrough on delivery",
+      "1 round of revisions included",
+      "Milestone billing (50% upfront)",
+    ],
+    cta: "Select Plan",
+    highlighted: false,
+    accentColor: "#00f5d4",
+  },
+  {
+    name: "Growth",
+    description: "For growing companies that need automation, CRM, and systems—not just a website.",
+    price: "₦500k",
+    priceSuffix: "/ project",
+    note: "Starting from. Final scope quoted per project.",
+    bullets: [
+      "Everything in Starter, plus:",
+      "Custom Workflow Automations",
+      "CRM Integration (HubSpot / ActiveCampaign)",
+      "Automated Lead Capture",
+      "3 rounds of revisions included",
+      "Priority Email Support",
+    ],
+    cta: "Select Plan",
+    highlighted: true,
+    accentColor: "#00f5d4",
+  },
+  {
+    name: "Enterprise",
+    description: "For corporates, large businesses, and diaspora brands with complex digital requirements.",
+    price: "Custom",
+    priceSuffix: "/ quote",
+    note: "Scoped individually. Let's talk.",
+    bullets: [
+      "Everything in Growth, plus:",
+      "Full-Stack Web App Development",
+      "Advanced AI Chatbot Integration",
+      "Complex API & ERP Integrations",
+      "Dedicated Technical Account Manager",
+      "24/7 SLA Support & Maintenance",
+    ],
+    cta: "Contact Us",
+    highlighted: false,
+    accentColor: "#a855f7",
+  },
+];
 
+export default function Pricing() {
   return (
     <section className="pricing-section" id="pricing">
-      {/* Background Glow */}
-      <div className="glow-bg pricing-glow" />
+      <div className="pricing-glow-teal" />
+      <div className="pricing-glow-purple" />
 
       <div className="pricing-container">
-        {/* Section Pill */}
-        <div className="pill-wrapper">
-          <SectionPill icon="✦">Pricing</SectionPill>
-        </div>
+        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+          <span className="section-pill-premium">✦ &nbsp;Pricing</span>
+        </motion.div>
 
-        {/* Headings */}
-        <h2 className="pricing-title">
-          Transparent Pricing. <br />
-          <span className="blue-gradient-text">Zero Guesswork.</span>
-        </h2>
-        
-        <p className="pricing-subtitle">
-          We bill in milestones — 50% upfront, 50% on delivery. No project starts without a confirmed deposit,
-          and no invoice surprises. Every tier below is a starting point; complex scopes are quoted individually.
-        </p>
+        <motion.h2 className="pricing-heading font-display" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.1 }}>
+          Transparent Pricing.<br />
+          <span className="gradient-teal-purple">Zero Guesswork.</span>
+        </motion.h2>
 
-        {/* Pricing Cards Grid */}
+        <motion.p className="pricing-sub" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }}>
+          We bill in milestones — 50% upfront, 50% on delivery. No surprises. Every tier is
+          a starting point; complex scopes are quoted individually.
+        </motion.p>
+
         <div className="pricing-grid">
           {tiers.map((tier, idx) => (
             <motion.div
               key={idx}
+              className={`pricing-card ${tier.highlighted ? "pricing-card--featured" : ""}`}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: idx * 0.15 }}
-              viewport={{ once: true, margin: "-100px" }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: idx * 0.12 }}
             >
-              <GlowCard className="pricing-card" highlighted={tier.highlighted}>
-                {tier.highlighted && <div className="popular-badge">MOST POPULAR</div>}
-                
-                <div className="card-header">
-                  <h3 className="tier-name">{tier.name}</h3>
-                  <p className="tier-desc">{tier.description}</p>
+              {tier.highlighted && (
+                <div className="popular-badge">
+                  <span className="popular-dot" />
+                  POPULAR
                 </div>
+              )}
 
-                <div className="price-section">
-                  <span className="price-amount gradient-text">{tier.price}</span>
-                  <span className="price-suffix">/ project</span>
-                  <p className="price-note">Starting from. Final price scoped per project.</p>
-                </div>
+              {/* Top accent line */}
+              <div
+                className="tier-accent-line"
+                style={{ background: `linear-gradient(90deg, transparent, ${tier.accentColor}, transparent)` }}
+              />
 
-                {/* Bullet Points */}
-                <ul className="bullet-list">
-                  {tier.bullets.map((bullet, bIdx) => (
-                    <li key={bIdx} className="bullet-item">
-                      <span className="bullet-icon-wrapper">
-                        <Check size={12} color="#3e9ef0" strokeWidth={3} />
-                      </span>
-                      <span className="bullet-text">{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="tier-header">
+                <h3 className="tier-name">{tier.name}</h3>
+                <p className="tier-desc">{tier.description}</p>
+              </div>
 
-                {/* CTA Button */}
-                <div className="card-cta">
-                  <a href="#contact" style={{ width: "100%" }}>
-                    <ButtonWhite style={{ width: "100%" }}>
-                      Choose {tier.name}
-                    </ButtonWhite>
-                  </a>
-                </div>
-              </GlowCard>
+              <div className="price-block">
+                <span
+                  className="price-amount font-display"
+                  style={{
+                    background: `linear-gradient(135deg, ${tier.accentColor} 0%, ${idx === 2 ? "#c026d3" : "#a855f7"} 100%)`,
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                  }}
+                >
+                  {tier.price}
+                </span>
+                <span className="price-suffix">{tier.priceSuffix}</span>
+              </div>
+              <p className="price-note">{tier.note}</p>
+
+              <ul className="bullet-list">
+                {tier.bullets.map((b, bi) => (
+                  <li key={bi} className="bullet-item">
+                    <span
+                      className="bullet-check"
+                      style={{ borderColor: `${tier.accentColor}40`, background: `${tier.accentColor}10` }}
+                    >
+                      <Check size={11} strokeWidth={3} color={tier.accentColor} />
+                    </span>
+                    <span className="bullet-text">{b}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href="#contact"
+                className={tier.highlighted ? "btn-teal" : "btn-outline"}
+                style={{ width: "100%", justifyContent: "center", marginTop: "auto" }}
+              >
+                {tier.cta}
+              </a>
             </motion.div>
           ))}
         </div>
@@ -128,14 +155,20 @@ export default function Pricing() {
       <style jsx global>{`
         .pricing-section {
           position: relative;
-          padding: 100px 0;
-          background-color: #0b0b0b;
+          padding: 120px 0;
+          background: #05050f;
           overflow: hidden;
         }
 
-        .pricing-glow {
-          bottom: 10%;
-          left: 5%;
+        .pricing-glow-teal {
+          position: absolute; width: 400px; height: 400px; border-radius: 50%;
+          background: rgba(0,245,212,0.06); filter: blur(100px);
+          bottom: 0; left: 0; pointer-events: none;
+        }
+        .pricing-glow-purple {
+          position: absolute; width: 400px; height: 400px; border-radius: 50%;
+          background: rgba(168,85,247,0.06); filter: blur(100px);
+          top: 0; right: 0; pointer-events: none;
         }
 
         .pricing-container {
@@ -147,26 +180,22 @@ export default function Pricing() {
           z-index: 10;
         }
 
-        .pill-wrapper {
-          display: flex;
-          justify-content: center;
-          margin-bottom: 24px;
+        .pricing-heading {
+          font-size: clamp(30px, 4.5vw, 50px);
+          font-weight: 900;
+          line-height: 1.15;
+          color: #f1f5f9;
+          margin: 24px 0 16px;
+          text-transform: uppercase;
+          letter-spacing: -0.01em;
         }
 
-        .pricing-title {
-          font-size: 38px;
-          font-weight: 800;
-          line-height: 1.2;
-          color: var(--text-primary);
-          margin-bottom: 20px;
-        }
-
-        .pricing-subtitle {
-          font-size: 13px;
-          line-height: 1.6;
-          color: var(--text-secondary);
-          max-width: 780px;
-          margin: 0 auto 60px auto;
+        .pricing-sub {
+          font-size: 14px;
+          color: #94a3b8;
+          max-width: 640px;
+          margin: 0 auto 64px;
+          line-height: 1.7;
         }
 
         .pricing-grid {
@@ -176,87 +205,110 @@ export default function Pricing() {
           align-items: stretch;
         }
 
-        /* motion.div wrapper must also stretch */
-        .pricing-grid > div {
-          display: flex;
-          flex-direction: column;
-        }
-
         .pricing-card {
-          padding: 40px 30px;
+          background: #0e0e20;
+          border: 1px solid rgba(255,255,255,0.07);
+          border-radius: 20px;
+          padding: 40px 28px;
           text-align: left;
           display: flex;
           flex-direction: column;
           position: relative;
-          flex: 1;
+          overflow: hidden;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .pricing-card:hover { transform: translateY(-6px); }
+
+        .pricing-card--featured {
+          background: linear-gradient(160deg, rgba(0,245,212,0.09) 0%, #0e0e20 40%, rgba(168,85,247,0.06) 100%);
+          border-color: rgba(0,245,212,0.35);
+          box-shadow: 0 0 60px rgba(0,245,212,0.1), 0 8px 40px rgba(0,0,0,0.4);
         }
 
         .popular-badge {
           position: absolute;
-          top: -12px;
-          left: 50%;
+          top: -1px; left: 50%;
           transform: translateX(-50%);
-          background: var(--brand-blue);
-          color: #000000;
+          background: #00f5d4;
+          color: #000;
           font-size: 9px;
           font-weight: 800;
-          letter-spacing: 0.05em;
-          padding: 4px 12px;
-          border-radius: 12px;
-          box-shadow: 0 0 10px rgba(62, 158, 240, 0.4);
-          z-index: 10;
+          letter-spacing: 0.12em;
+          padding: 4px 14px 4px 10px;
+          border-radius: 0 0 8px 8px;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          z-index: 5;
         }
 
-        .card-header {
-          margin-bottom: 24px;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        .popular-dot {
+          width: 5px; height: 5px;
+          border-radius: 50%;
+          background: #000;
+          animation: pulse-teal 1.5s infinite;
+        }
+
+        .tier-accent-line {
+          position: absolute;
+          top: 0; left: 0; right: 0;
+          height: 1px;
+          pointer-events: none;
+        }
+
+        .tier-header {
+          margin-bottom: 28px;
           padding-bottom: 20px;
+          border-bottom: 1px solid rgba(255,255,255,0.06);
         }
 
         .tier-name {
-          font-size: 22px;
+          font-family: 'Orbitron', sans-serif;
+          font-size: 20px;
           font-weight: 800;
-          color: var(--brand-blue);
+          color: #f1f5f9;
           margin-bottom: 8px;
+          letter-spacing: 0.02em;
         }
 
         .tier-desc {
           font-size: 12px;
-          line-height: 1.5;
-          color: var(--text-secondary);
-          min-height: 36px;
+          color: #64748b;
+          line-height: 1.6;
         }
 
-        .price-section {
-          margin-bottom: 30px;
+        .price-block {
+          display: flex;
+          align-items: flex-end;
+          gap: 8px;
+          margin-bottom: 4px;
         }
 
         .price-amount {
-          font-size: 36px;
-          font-weight: 800;
+          font-size: 38px;
+          font-weight: 900;
           line-height: 1;
         }
 
         .price-suffix {
-          font-size: 14px;
-          color: var(--text-secondary);
-          margin-left: 4px;
-          font-weight: 500;
+          font-size: 13px;
+          color: #475569;
+          margin-bottom: 4px;
         }
 
         .price-note {
           font-size: 10px;
-          color: var(--text-secondary);
-          margin-top: 6px;
-          opacity: 0.8;
+          color: #475569;
+          margin-bottom: 28px;
         }
 
         .bullet-list {
           list-style: none;
           display: flex;
           flex-direction: column;
-          gap: 16px;
-          margin-bottom: 40px;
+          gap: 12px;
+          margin-bottom: 32px;
           flex-grow: 1;
         }
 
@@ -266,54 +318,36 @@ export default function Pricing() {
           gap: 10px;
         }
 
-        .bullet-icon-wrapper {
-          background: rgba(62, 158, 240, 0.1);
+        .bullet-check {
+          width: 18px; height: 18px; min-width: 18px;
           border-radius: 50%;
-          width: 18px;
-          height: 18px;
+          border: 1px solid;
           display: flex;
           align-items: center;
           justify-content: center;
           margin-top: 1px;
-          flex-shrink: 0;
         }
 
         .bullet-text {
-          font-size: 12px;
-          line-height: 1.4;
-          color: var(--text-secondary);
-        }
-
-        .card-cta {
-          margin-top: auto;
-          width: 100%;
+          font-size: 12.5px;
+          color: #94a3b8;
+          line-height: 1.45;
         }
 
         @media (max-width: 992px) {
           .pricing-grid {
             grid-template-columns: 1fr;
-            max-width: 480px;
+            max-width: 460px;
             margin: 0 auto;
-            gap: 40px;
+            gap: 32px;
           }
         }
 
-        @media (max-width: 576px) {
-          .pricing-section {
-            padding: 60px 0;
-          }
-
-          .pricing-title {
-            font-size: 28px;
-          }
-
-          .pricing-card {
-            padding: 30px 24px;
-          }
-
-          .price-amount {
-            font-size: 30px;
-          }
+        @media (max-width: 768px) {
+          .pricing-section { padding: 80px 0; }
+          .pricing-heading { font-size: 30px; }
+          .pricing-card { padding: 30px 22px; }
+          .price-amount { font-size: 32px; }
         }
       `}</style>
     </section>

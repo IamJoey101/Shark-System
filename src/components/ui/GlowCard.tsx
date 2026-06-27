@@ -17,72 +17,60 @@ export default function GlowCard({
 }: GlowCardProps) {
   return (
     <div
-      className={`glow-card ${highlighted ? "glow-card--highlighted" : ""} ${className}`}
+      className={`neon-card ${highlighted ? "neon-card--highlighted" : ""} ${className}`}
       style={style}
     >
       {children}
 
       <style jsx>{`
-        .glow-card {
-          background: rgba(13, 14, 20, 0.85);
-          min-height: 314px;
-          max-width: 349px;
-          border-radius: 20px;
-          border: 1px solid rgba(62, 158, 240, 0.25);
-          box-shadow:
-            0 0 0 1px rgba(9, 79, 255, 0.15),
-            0 0 18px 0px rgba(62, 158, 240, 0.1),
-            inset 0 0 30px rgba(0, 0, 0, 0.3);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
-          transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        .neon-card {
+          background: #0e0e20;
+          border-radius: 16px;
+          border: 1px solid rgba(255, 255, 255, 0.06);
           position: relative;
           overflow: hidden;
-          padding: 24px 18px;
+          transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
         }
 
-        .glow-card::before {
+        .neon-card::after {
           content: "";
           position: absolute;
           inset: 0;
-          border-radius: 20px;
-          padding: 1px;
+          border-radius: 16px;
           background: linear-gradient(
             135deg,
-            rgba(62, 158, 240, 0.35) 0%,
-            rgba(9, 79, 255, 0.15) 50%,
-            rgba(62, 158, 240, 0.25) 100%
+            rgba(0, 245, 212, 0.04) 0%,
+            transparent 60%
           );
-          -webkit-mask: linear-gradient(#fff 0 0) content-box,
-            linear-gradient(#fff 0 0);
-          -webkit-mask-composite: xor;
-          mask-composite: exclude;
           pointer-events: none;
         }
 
-        .glow-card:hover {
-          border-color: rgba(62, 158, 240, 0.5);
-          box-shadow:
-            0 0 0 1px rgba(9, 79, 255, 0.25),
-            0 0 30px 2px rgba(62, 158, 240, 0.2),
-            inset 0 0 30px rgba(0, 0, 0, 0.3);
+        .neon-card:hover {
+          border-color: rgba(0, 245, 212, 0.3);
+          box-shadow: 0 0 30px rgba(0, 245, 212, 0.08), 0 8px 40px rgba(0, 0, 0, 0.5);
+          transform: translateY(-4px);
         }
 
-        .glow-card--highlighted {
-          border-color: rgba(62, 158, 240, 0.5);
-          box-shadow:
-            0 0 0 1px rgba(9, 79, 255, 0.3),
-            0 0 35px 4px rgba(62, 158, 240, 0.2),
-            inset 0 0 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .glow-card--highlighted::before {
+        .neon-card--highlighted {
           background: linear-gradient(
-            135deg,
-            rgba(62, 158, 240, 0.6) 0%,
-            rgba(9, 79, 255, 0.3) 50%,
-            rgba(62, 158, 240, 0.5) 100%
+            160deg,
+            rgba(0, 245, 212, 0.1) 0%,
+            #0e0e20 40%,
+            rgba(168, 85, 247, 0.08) 100%
           );
+          border-color: rgba(0, 245, 212, 0.35);
+          box-shadow: 0 0 50px rgba(0, 245, 212, 0.12), 0 8px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .neon-card--highlighted::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #00f5d4, transparent);
+          border-radius: 16px 16px 0 0;
         }
       `}</style>
     </div>

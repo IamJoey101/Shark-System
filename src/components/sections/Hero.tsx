@@ -1,346 +1,330 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
-import ButtonWhite from "../ui/ButtonWhite";
 import { motion } from "framer-motion";
-import earthImg from "@/../public/globe.png";
-import earthMobileImg from "@/../public/EarthMobile.png";
-import avatar1 from "@/../public/avatars/avatar1.png";
-import avatar2 from "@/../public/avatars/avatar2.png";
-import avatar3 from "@/../public/avatars/avatar3.png";
 
 export default function Hero() {
   return (
-    <section className="hero-section" id="hero">
-      {/* Glowing blurred circles for premium glassmorphism background */}
-      <div className="glow-bg hero-glow-1" />
-      <div className="glow-bg hero-glow-2" />
-      <div className="glow-bg hero-glow-3" />
+    <section className="hero" id="hero">
+      {/* Animated grid background */}
+      <div className="hero-grid" />
+
+      {/* Radial glows */}
+      <div className="hero-glow hero-glow-teal" />
+      <div className="hero-glow hero-glow-purple" />
 
       <div className="hero-container">
+        {/* Eyebrow label */}
         <motion.div
-          className="hero-text-content"
+          className="hero-eyebrow"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <span className="eyebrow-dot" />
+          THE FUTURE OF NIGERIAN BUSINESS
+        </motion.div>
+
+        {/* Main headline */}
+        <motion.h1
+          className="hero-headline font-display"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.8, delay: 0.15 }}
         >
-          {/* Main Headline */}
-          <h1 className="hero-title">
-            The Web Doesn&apos;t Sleep. <br />
-            <span className="blue-gradient-text">Neither Do We.</span>
-          </h1>
+          THE WEB<br />
+          DOESN&apos;T SLEEP.
+          <br />
+          <span className="gradient-teal-purple">NEITHER DO WE.</span>
+        </motion.h1>
 
-          {/* Subtitle */}
-          <p className="hero-description">
-            We build the websites, automations, and AI systems that run your business — so you don&apos;t have to.
-          </p>
+        {/* Subtitle */}
+        <motion.p
+          className="hero-subtitle"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.3 }}
+        >
+          We build high-performance websites, e-commerce platforms, and intelligent systems
+          that run your business 24/7 — engineered for the Nigerian market and built to scale.
+        </motion.p>
 
-          {/* Actions & Social Proof */}
-          <div className="hero-action-row">
-            <div className="hero-cta-group">
-              <a href="#contact">
-                <ButtonWhite className="hero-cta-btn">Get Started</ButtonWhite>
-              </a>
-              <a href="#services" className="hero-secondary-btn">
-                View Services
-              </a>
+        {/* CTA row */}
+        <motion.div
+          className="hero-cta-row"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.45 }}
+        >
+          <a href="#contact" className="btn-teal">
+            Start a Project
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </a>
+          <a href="#services" className="btn-outline">View Services</a>
+        </motion.div>
+
+        {/* Feature mini-cards */}
+        <motion.div
+          className="hero-cards"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+        >
+          {/* Website Design */}
+          <div className="hero-card">
+            <div className="hero-card-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <rect x="2" y="4" width="24" height="20" rx="3" stroke="#00f5d4" strokeWidth="1.5"/>
+                <path d="M2 9h24" stroke="#00f5d4" strokeWidth="1.5"/>
+                <circle cx="6" cy="6.5" r="1" fill="#00f5d4"/>
+                <circle cx="10" cy="6.5" r="1" fill="#00f5d4"/>
+                <circle cx="14" cy="6.5" r="1" fill="#00f5d4"/>
+                <rect x="6" y="13" width="8" height="1.5" rx="0.75" fill="#94a3b8"/>
+                <rect x="6" y="16.5" width="12" height="1.5" rx="0.75" fill="#94a3b8"/>
+                <rect x="6" y="20" width="6" height="1.5" rx="0.75" fill="#94a3b8"/>
+              </svg>
+            </div>
+            <div>
+              <p className="hero-card-title">Website Design</p>
+              <p className="hero-card-desc">High-performance, mobile-first web experiences</p>
+            </div>
+          </div>
+
+          {/* E-Commerce */}
+          <div className="hero-card hero-card--active">
+            <div className="hero-card-icon hero-card-icon--purple">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <path d="M3 3h3l2.5 12h13L24 8H8" stroke="#a855f7" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <circle cx="11" cy="23" r="1.5" fill="#a855f7"/>
+                <circle cx="19" cy="23" r="1.5" fill="#a855f7"/>
+                <path d="M12 12l2 2 4-4" stroke="#a855f7" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <p className="hero-card-title hero-card-title--purple">E-Commerce</p>
+              <p className="hero-card-desc">Full-stack stores with payment integration</p>
+            </div>
+          </div>
+
+          {/* AI & Automation (coming soon) */}
+          <div className="hero-card hero-card--dim">
+            <div className="hero-card-icon hero-card-icon--dim">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <path d="M14 4v4M14 20v4M4 14H0M28 14h-4" stroke="#475569" strokeWidth="1.5" strokeLinecap="round"/>
+                <circle cx="14" cy="14" r="5" stroke="#475569" strokeWidth="1.5"/>
+                <circle cx="14" cy="14" r="2" fill="#475569"/>
+                <path d="M6.34 6.34l2.83 2.83M18.83 18.83l2.83 2.83M21.66 6.34l-2.83 2.83M9.17 18.83l-2.83 2.83" stroke="#475569" strokeWidth="1.5" strokeLinecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <p className="hero-card-title hero-card-title--dim">AI & Automation</p>
+              <p className="hero-card-desc hero-card-tag">Coming Soon</p>
             </div>
           </div>
         </motion.div>
-
-        {/* Earth Image */}
-        <div className="earth-image-container">
-          <div className="earth-gradient-overlay" />
-          
-          {/* Desktop Earth */}
-          <div className="earth-desktop">
-            <Image
-              src={earthImg}
-              alt="Planet Earth showing connectivity lines"
-              priority
-              className="earth-img"
-            />
-          </div>
-          
-          {/* Mobile Earth */}
-          <div className="earth-mobile">
-            <Image
-              src={earthMobileImg}
-              alt="Planet Earth Mobile View"
-              priority
-              className="earth-img"
-            />
-          </div>
-        </div>
-        
-        {/* Scroll Indicator */}
-        {/* <div className="scroll-indicator">
-          <a href="#features">
-            <div className="scroll-pill">
-              ✦ Features
-            </div>
-          </a>
-        </div> */}
       </div>
 
       <style jsx global>{`
-        .hero-section {
+        .hero {
           position: relative;
-          padding-top: 160px;
-          padding-bottom: 80px;
           min-height: 100vh;
           display: flex;
-          flex-direction: column;
           align-items: center;
           justify-content: center;
-          background-color: #0b0b0b;
+          background-color: #05050f;
           overflow: hidden;
+          padding: 120px 0 60px;
         }
 
-        .hero-glow-1 {
-          top: 30%;
-          left: 45%;
-          opacity: 0.4;
+        /* Animated dot grid */
+        .hero-grid {
+          position: absolute;
+          inset: 0;
+          background-image:
+            radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+          background-size: 40px 40px;
+          animation: grid-fade 6s ease-in-out infinite;
           z-index: 0;
         }
 
-        .hero-glow-2 {
-          top: 60%;
-          right: 5%;
-          filter: blur(140px);
-          opacity: 0.3;
+        /* Glows */
+        .hero-glow {
+          position: absolute;
+          border-radius: 50%;
+          filter: blur(100px);
           z-index: 0;
+          pointer-events: none;
         }
-
-        .hero-glow-3 {
-          top: 65%;
-          left: 5%;
-          filter: blur(180px);
-          opacity: 0.25;
-          z-index: 0;
+        .hero-glow-teal {
+          width: 600px; height: 600px;
+          background: rgba(0, 245, 212, 0.12);
+          top: -100px; left: -100px;
+        }
+        .hero-glow-purple {
+          width: 500px; height: 500px;
+          background: rgba(168, 85, 247, 0.1);
+          bottom: -50px; right: -50px;
         }
 
         .hero-container {
-          width: 100%;
-          max-width: 1200px;
+          position: relative;
+          z-index: 10;
+          width: 90%;
+          max-width: 900px;
           margin: 0 auto;
-          margin-top: 10px;
+          text-align: center;
           display: flex;
           flex-direction: column;
           align-items: center;
-          text-align: center;
-          z-index: 10;
+          gap: 28px;
         }
 
-        .hero-text-content {
-          max-width: 800px;
-          margin-bottom: 5px;
-        }
-
-        .hero-title {
-          margin-top: 40px;
-          font-size: 56px;
+        /* Eyebrow */
+        .hero-eyebrow {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 11px;
           font-weight: 600;
-          line-height: 1;
-          letter-spacing: -0.02em;
-          color: var(--text-primary);
-          margin-bottom: 24px;
+          letter-spacing: 0.18em;
+          color: #00f5d4;
+          text-transform: uppercase;
+        }
+        .eyebrow-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #00f5d4;
+          box-shadow: 0 0 8px #00f5d4;
+          animation: pulse-teal 2s ease-in-out infinite;
         }
 
-        .hero-description {
+        /* Headline */
+        .hero-headline {
+          font-size: clamp(42px, 8vw, 80px);
+          font-weight: 900;
+          line-height: 1.05;
+          letter-spacing: -0.02em;
+          color: #f1f5f9;
+          margin: 0;
+          text-transform: uppercase;
+        }
+
+        /* Subtitle */
+        .hero-subtitle {
           font-size: 16px;
-          line-height: 1.6;
-          color: var(--text-secondary);
-          max-width: 600px;
-          margin: 0 auto 36px auto;
+          line-height: 1.7;
+          color: #94a3b8;
+          max-width: 620px;
           font-weight: 400;
         }
 
-        .hero-action-row {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          gap: 24px;
-        }
-        
-        .hero-cta-group {
+        /* CTA row */
+        .hero-cta-row {
           display: flex;
           gap: 16px;
           align-items: center;
-        }
-        
-        .hero-cta-btn {
-          padding: 16px 36px !important;
-          font-size: 16px !important;
-          font-weight: 600 !important;
-        }
-
-        .hero-secondary-btn {
-          display: inline-flex;
-          align-items: center;
+          flex-wrap: wrap;
           justify-content: center;
-          max-width: 204px;
-          padding: 15px 32px;
-          font-size: 16px;
-          font-weight: 600;
-          color: white;
-          background: transparent;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          border-radius: 100px;
-          transition: all 0.2s ease;
-          text-decoration: none;
         }
 
-        .hero-secondary-btn:hover {
-          background: rgba(255, 255, 255, 0.05);
-          border-color: rgba(255, 255, 255, 0.4);
-        }
-
-        .social-proof-text {
-          font-size: 11px;
-          font-weight: 500;
-          color: var(--text-secondary);
-          letter-spacing: 0.02em;
-        }
-
-        .earth-image-container {
+        /* Feature mini-cards */
+        .hero-cards {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
           width: 100%;
+          margin-top: 20px;
+        }
+
+        .hero-card {
+          background: rgba(14, 14, 32, 0.8);
+          border: 1px solid rgba(255, 255, 255, 0.07);
+          border-radius: 14px;
+          padding: 20px 18px;
           display: flex;
-          justify-content: center;
-          margin-top: -60px;
-          z-index: -1000;
-          position: relative;
+          align-items: flex-start;
+          gap: 14px;
+          text-align: left;
+          backdrop-filter: blur(8px);
+          transition: border-color 0.3s ease, transform 0.3s ease;
         }
 
-        .earth-gradient-overlay {
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: linear-gradient(
-            to bottom,
-            rgba(217, 217, 217, 0) 0%,
-            rgba(11, 11, 11, 0) 19%,
-            rgba(11, 11, 11, 0.52) 57%,
-            rgba(11, 11, 11, 0.84) 72%,
-            rgba(11, 11, 11, 1) 84%,
-            rgba(11, 11, 11, 1) 95%
-          );
-          pointer-events: none;
-          z-index: 5;
+        .hero-card:hover {
+          border-color: rgba(0, 245, 212, 0.25);
+          transform: translateY(-3px);
         }
 
-        .earth-img {
-          width: 100% !important;
-          height: auto !important;
-          max-width: 900px;
-          object-fit: cover;
+        .hero-card--active {
+          border-color: rgba(168, 85, 247, 0.25);
+          background: rgba(14, 14, 32, 0.9);
         }
 
-        .earth-desktop {
-          display: block;
-        }
+        .hero-card--dim { opacity: 0.6; cursor: default; }
+        .hero-card--dim:hover { transform: none; border-color: rgba(255,255,255,0.07); }
 
-        .earth-mobile {
-          display: none;
-        }
-        
-        .scroll-indicator {
-          position: absolute;
-          bottom: 40px;
-          left: 50%;
-          transform: translateX(-50%);
-          z-index: 20;
-          animation: bounce 2s infinite;
-        }
-        
-        .scroll-pill {
-          display: inline-flex;
+        .hero-card-icon {
+          width: 48px;
+          height: 48px;
+          min-width: 48px;
+          background: rgba(0, 245, 212, 0.08);
+          border: 1px solid rgba(0, 245, 212, 0.15);
+          border-radius: 12px;
+          display: flex;
           align-items: center;
           justify-content: center;
-          padding: 8px 24px;
-          background: rgba(11, 11, 11, 0.6);
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          backdrop-filter: blur(8px);
-          border-radius: 100px;
-          color: var(--text-secondary);
-          font-size: 13px;
-          font-weight: 500;
-          letter-spacing: 0.05em;
-          transition: all 0.3s ease;
-        }
-        
-        .scroll-pill:hover {
-          color: white;
-          border-color: rgba(255, 255, 255, 0.3);
         }
 
-        @keyframes bounce {
-          0%, 20%, 50%, 80%, 100% {
-            transform: translate(-50%, 0);
-          }
-          40% {
-            transform: translate(-50%, -10px);
-          }
-          60% {
-            transform: translate(-50%, -5px);
-          }
+        .hero-card-icon--purple {
+          background: rgba(168, 85, 247, 0.08);
+          border-color: rgba(168, 85, 247, 0.15);
         }
 
-        @media (min-width: 768px) {
-          .hero-action-row {
-            flex-direction: row;
-            gap: 32px;
-          }
+        .hero-card-icon--dim {
+          background: rgba(71, 85, 105, 0.1);
+          border-color: rgba(71, 85, 105, 0.2);
+        }
+
+        .hero-card-title {
+          font-size: 14px;
+          font-weight: 700;
+          color: #00f5d4;
+          margin-bottom: 4px;
+        }
+
+        .hero-card-title--purple { color: #a855f7; }
+        .hero-card-title--dim { color: #475569; }
+
+        .hero-card-desc {
+          font-size: 11px;
+          color: #94a3b8;
+          line-height: 1.4;
+        }
+
+        .hero-card-tag {
+          display: inline-block;
+          background: rgba(71, 85, 105, 0.3);
+          color: #64748b;
+          font-size: 10px;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          padding: 2px 8px;
+          border-radius: 4px;
         }
 
         @media (max-width: 768px) {
-          .hero-section {
-            padding-top: 120px;
-            padding-bottom: 40px;
-          }
+          .hero-headline { font-size: clamp(36px, 10vw, 56px); }
+          .hero-subtitle { font-size: 14px; }
+          .hero-cards { grid-template-columns: 1fr; }
+          .hero-card--dim { display: none; }
+        }
 
-          .hero-title {
-            font-size: 36px;
-          }
-
-          .hero-description {
-            font-size: 14px;
-            margin-bottom: 30px;
-          }
-
-          .earth-desktop {
-            display: none;
-          }
-
-          .earth-mobile {
-            display: block;
-            width: 90%;
-          }
-
-          .earth-image-container {
-            margin-top: 20px;
-          }
-          
-          .hero-cta-group {
-            flex-direction: column;
-            width: 100%;
-          }
-          
-          .hero-cta-group a {
-            width: 100%;
-          }
-          
-          .hero-secondary-btn {
-            width: 100%;
-          }
-          
-          .scroll-indicator {
-            bottom: 20px;
-          }
+        @media (max-width: 480px) {
+          .hero-cta-row { flex-direction: column; width: 100%; }
+          .hero-cta-row a { width: 100%; justify-content: center; }
         }
       `}</style>
     </section>

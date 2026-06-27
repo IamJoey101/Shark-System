@@ -86,7 +86,7 @@ export default function Features() {
   ];
 
   return (
-    <section className="features-section" id="use-cases" ref={sectionRef}>
+    <section className="features-section" id="features" ref={sectionRef}>
       <div className="features-container">
         {/* Section Pill */}
         <div className="pill-wrapper">

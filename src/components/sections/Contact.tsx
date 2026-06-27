@@ -70,9 +70,11 @@ export default function Contact() {
 
           <form className="contact-form" onSubmit={handleSubmit}>
             <div className="form-group">
+              <label htmlFor="name" className="contact-label">Full Name</label>
               <input
+                id="name"
                 type="text"
-                placeholder="Your Name"
+                placeholder="e.g. John Doe"
                 className="contact-input"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -80,9 +82,11 @@ export default function Contact() {
               />
             </div>
             <div className="form-group">
+              <label htmlFor="email" className="contact-label">Email Address</label>
               <input
+                id="email"
                 type="email"
-                placeholder="Your Email"
+                placeholder="e.g. john@company.com"
                 className="contact-input"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -90,8 +94,10 @@ export default function Contact() {
               />
             </div>
             <div className="form-group">
+              <label htmlFor="message" className="contact-label">Project Details</label>
               <textarea
-                placeholder="Tell us about your project..."
+                id="message"
+                placeholder="Tell us about your goals, timelines, and budget..."
                 className="contact-textarea"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
@@ -202,6 +208,16 @@ export default function Contact() {
 
         .form-group {
           width: 100%;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+
+        .contact-label {
+          font-size: 12px;
+          font-weight: 600;
+          color: rgba(255, 255, 255, 0.85);
+          margin-left: 4px;
         }
 
         .contact-input,

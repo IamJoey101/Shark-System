@@ -20,9 +20,9 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Company", href: "#company" },
+    { name: "Features", href: "#features" },
     { name: "Services", href: "#services" },
     { name: "Pricing", href: "#pricing" },
-    { name: "Resources", href: "#resources" },
   ];
 
   const toggleMenu = contextSafe(() => {

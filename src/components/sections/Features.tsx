@@ -62,16 +62,19 @@ export default function Features() {
       title: "AI Automation",
       description: "Stop doing manually what machines can do better. We map your entire business process, identify every friction point, and replace it with intelligent automations — from lead capture to invoicing to client onboarding. Your team works on strategy. The system handles the rest.",
       icon: iconAI,
+      comingSoon: true,
     },
     {
       title: "Web Development",
       description: "Your website is your hardest-working employee — and it never sleeps. We build high-performance, mobile-first websites on Webflow that don't just look good, they convert. Every page is engineered with SEO, speed, and your customer's journey in mind from day one.",
       icon: iconGlobe,
+      comingSoon: false,
     },
     {
       title: "Tech Consultancy",
       description: "Not sure which tools you need, or where AI fits into your business? We sit down with you, audit your current stack, and build a roadmap that makes sense for where you are — and where you're going. Clear, actionable, and built for the Nigerian market and beyond.",
       icon: iconConsultancy,
+      comingSoon: true,
     },
   ];
 
@@ -110,7 +113,12 @@ export default function Features() {
                     className="card-icon"
                   />
                 </div>
-                <h3 className="card-title">{card.title}</h3>
+                <div className="card-title-row">
+                  <h3 className="card-title">{card.title}</h3>
+                  {card.comingSoon && (
+                    <span className="coming-soon-tag">[ coming soon ]</span>
+                  )}
+                </div>
                 <p className="card-desc">{card.description}</p>
               </GlowCard>
             </div>
@@ -201,11 +209,29 @@ export default function Features() {
           max-height: 40px !important;
         }
 
+        .card-title-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+          margin-bottom: 20px;
+        }
+
         .card-title {
           font-size: 18px;
           font-weight: 700;
           color: var(--brand-blue);
-          margin-bottom: 20px;
+        }
+
+        .coming-soon-tag {
+          font-size: 10px;
+          font-weight: 600;
+          color: rgba(255, 255, 255, 0.5);
+          background: rgba(255, 255, 255, 0.05);
+          padding: 4px 8px;
+          border-radius: 4px;
+          letter-spacing: 0.02em;
+          text-transform: uppercase;
         }
 
         .card-desc {

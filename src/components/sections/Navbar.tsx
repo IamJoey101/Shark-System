@@ -51,33 +51,54 @@ export default function Navbar() {
   return (
     <div ref={containerRef}>
       <nav className="navbar">
-        <div className="navbar-inner">
-          {/* Logo */}
-          <a href="#" className="logo-link">
-            <Image src={sharkLogo} alt="Shark Systems Logo" width={160} height={44} priority className="logo-img" />
-          </a>
+        {/* === LOGO — far left === */}
+        <a href="#" className="logo-link">
+          <Image
+            src={sharkLogo}
+            alt="Shark Systems Logo"
+            width={200}
+            height={56}
+            priority
+            className="logo-img"
+          />
+        </a>
 
-          {/* Desktop nav */}
-          <div className="desktop-nav">
-            {navLinks.map((link) => (
-              <a key={link.name} href={link.href} className="nav-link">{link.name}</a>
-            ))}
-          </div>
-
-          {/* CTA */}
-          <div className="cta-wrapper">
-            <a href="#contact" className="btn-teal navbar-cta">Get a Quote</a>
-          </div>
-
-          {/* Hamburger */}
-          <button className="mobile-toggle" onClick={toggleMenu} aria-label="Toggle menu">
-            <div className="hamburger-icon">
-              <span ref={topBarRef} className="hamburger-bar bar-top" />
-              <span ref={midBarRef} className="hamburger-bar bar-mid" />
-              <span ref={bottomBarRef} className="hamburger-bar bar-bottom" />
-            </div>
-          </button>
+        {/* === CENTER NAV LINKS === */}
+        <div className="desktop-nav">
+          {navLinks.map((link) => (
+            <a key={link.name} href={link.href} className="nav-link">
+              {link.name}
+              <svg
+                className="nav-chevron"
+                width="10"
+                height="10"
+                viewBox="0 0 10 10"
+                fill="none"
+              >
+                <path d="M2 4l3 3 3-3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </a>
+          ))}
         </div>
+
+        {/* === CTA — far right === */}
+        <div className="cta-wrapper">
+          <a href="#contact" className="navbar-cta-btn">
+            Get a Quote
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        {/* === HAMBURGER (mobile) === */}
+        <button className="mobile-toggle" onClick={toggleMenu} aria-label="Toggle menu">
+          <div className="hamburger-icon">
+            <span ref={topBarRef} className="hamburger-bar bar-top" />
+            <span ref={midBarRef} className="hamburger-bar bar-mid" />
+            <span ref={bottomBarRef} className="hamburger-bar bar-bottom" />
+          </div>
+        </button>
       </nav>
 
       {/* Mobile fullscreen menu */}
@@ -102,74 +123,97 @@ export default function Navbar() {
           top: 0;
           left: 0;
           right: 0;
-          height: 72px;
-          background: rgba(5, 5, 15, 0.85);
-          backdrop-filter: blur(16px);
-          -webkit-backdrop-filter: blur(16px);
-          border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+          height: 68px;
+          background: rgba(5, 5, 15, 0.9);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.06);
           z-index: 1000;
-          display: flex;
-          align-items: center;
-          padding: 0 5%;
-        }
 
-        .navbar-inner {
+          /* Three-column layout: logo | nav | cta */
           display: grid;
           grid-template-columns: 1fr auto 1fr;
           align-items: center;
-          width: 100%;
-          max-width: 1280px;
-          margin: 0 auto;
+          padding: 0 48px;
+          max-width: 100%;
         }
 
-        .logo-link { display: flex; align-items: center; }
+        /* Logo */
+        .logo-link {
+          display: flex;
+          align-items: center;
+          justify-self: start;
+        }
         .logo-img {
           object-fit: contain;
           width: auto !important;
           height: auto !important;
-          max-height: 40px;
+          max-height: 52px;
         }
 
+        /* Center nav */
         .desktop-nav {
           display: flex;
-          gap: 40px;
+          gap: 4px;
           align-items: center;
-          justify-self: center;
         }
 
         .nav-link {
-          font-size: 13px;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          font-size: 13.5px;
           font-weight: 500;
-          color: rgba(241, 245, 249, 0.7);
+          color: rgba(241, 245, 249, 0.65);
           text-decoration: none;
-          letter-spacing: 0.03em;
-          transition: color 0.25s ease;
-          position: relative;
+          letter-spacing: 0.01em;
+          padding: 8px 14px;
+          border-radius: 8px;
+          transition: color 0.2s ease, background 0.2s ease;
+          white-space: nowrap;
         }
-        .nav-link::after {
-          content: "";
-          position: absolute;
-          bottom: -4px;
-          left: 0;
-          width: 0;
-          height: 1px;
-          background: #00f5d4;
-          transition: width 0.3s ease;
+        .nav-link:hover {
+          color: #f1f5f9;
+          background: rgba(255, 255, 255, 0.05);
         }
-        .nav-link:hover { color: #00f5d4; }
-        .nav-link:hover::after { width: 100%; }
 
+        .nav-chevron {
+          color: currentColor;
+          opacity: 0.5;
+          flex-shrink: 0;
+          transition: transform 0.2s ease;
+        }
+        .nav-link:hover .nav-chevron { transform: rotate(180deg); opacity: 0.8; }
+
+        /* CTA */
         .cta-wrapper {
           display: flex;
           justify-content: flex-end;
           align-items: center;
         }
 
-        .navbar-cta {
-          padding: 10px 24px;
+        .navbar-cta-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 9px 20px;
           font-size: 13px;
+          font-weight: 700;
+          color: #000;
+          background: #00f5d4;
+          border-radius: 8px;
+          text-decoration: none;
+          letter-spacing: 0.01em;
+          transition: all 0.25s ease;
+          white-space: nowrap;
+        }
+        .navbar-cta-btn:hover {
+          background: #fff;
+          transform: translateY(-1px);
+          box-shadow: 0 4px 20px rgba(0, 245, 212, 0.3);
         }
 
+        /* Hamburger */
         .mobile-toggle {
           display: none;
           background: none;
@@ -193,12 +237,12 @@ export default function Navbar() {
           height: 2px;
           background: #f1f5f9;
           border-radius: 2px;
-          transition: background 0.3s ease;
         }
         .bar-top { width: 28px; }
         .bar-mid { width: 20px; }
         .bar-bottom { width: 14px; }
 
+        /* Fullscreen mobile */
         .mobile-menu {
           position: fixed;
           inset: 0;
@@ -228,11 +272,14 @@ export default function Navbar() {
         }
         .mobile-nav-link:hover { color: #00f5d4; }
 
-        @media (max-width: 768px) {
-          .navbar-inner { display: flex; justify-content: space-between; }
+        @media (max-width: 900px) {
+          .navbar { grid-template-columns: 1fr auto; padding: 0 24px; }
           .desktop-nav, .cta-wrapper { display: none; }
           .mobile-toggle { display: block; }
-          .navbar { height: 64px; padding: 0 4%; }
+        }
+
+        @media (max-width: 480px) {
+          .navbar { height: 60px; }
         }
       `}</style>
     </div>

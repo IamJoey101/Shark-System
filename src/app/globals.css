@@ -22,9 +22,11 @@
   --text-secondary:  #94a3b8;
   --text-muted:      #475569;
 
-  --border-subtle:   rgba(255, 255, 255, 0.06);
-  --border-teal:     rgba(0, 245, 212, 0.2);
-  --border-purple:   rgba(168, 85, 247, 0.2);
+  /* Slim card border — slightly brighter than before for premium look */
+  --border-subtle:   rgba(255, 255, 255, 0.10);
+  --border-hover:    rgba(255, 255, 255, 0.18);
+  --border-teal:     rgba(0, 245, 212, 0.25);
+  --border-purple:   rgba(168, 85, 247, 0.25);
 
   --font-display:    'Orbitron', 'Inter', sans-serif;
   --font-body:       'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -34,6 +36,28 @@
   --radius-lg:       24px;
   --radius-xl:       32px;
 }
+
+/* ============================================
+   UNIVERSAL CARD BORDER SYSTEM
+   Thin, quality 1px border on every card element
+   ============================================ */
+
+/* Base rule — targets any element that looks like a card */
+[class*="card"],
+[class*="-card"],
+[class*="testi-card"],
+[class*="feat-card"],
+[class*="service-card"],
+[class*="pricing-card"],
+[class*="resource-card"],
+[class*="company-svc-card"],
+[class*="hero-card"],
+[class*="gallery-card"] {
+  /* Ensure every card has at least the subtle border if none is set inline */
+  border-style: solid;
+  border-width: 1px;
+}
+
 
 /* ============================================
    RESET

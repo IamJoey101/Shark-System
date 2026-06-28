@@ -54,7 +54,7 @@ export default function Hero() {
     <section className="hero" id="hero">
       {/* Animated grid background */}
       <div className="hero-grid" />
-      <div className="hero-glow hero-glow-blue" />
+      <div className="hero-glow hero-glow-brand" />
       <div className="hero-glow hero-glow-purple" />
 
       <div className="hero-container">
@@ -89,7 +89,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.45 }}
         >
-          <a href="#contact" className="btn-blue">
+          <a href="#contact" className="btn-brand">
             Start a Project
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
@@ -177,14 +177,14 @@ export default function Hero() {
           z-index: 0;
           pointer-events: none;
         }
-        .hero-glow-blue {
+        .hero-glow-brand {
           width: 600px; height: 600px;
-          background: rgba(59, 130, 246, 0.12);
+          background: rgba(130, 23, 172, 0.15); /* #8217AC */
           top: -120px; left: -120px;
         }
         .hero-glow-purple {
           width: 500px; height: 500px;
-          background: rgba(168, 85, 247, 0.09);
+          background: rgba(76, 8, 135, 0.18); /* #4C0887 */
           bottom: 80px; right: -80px;
         }
 
@@ -237,34 +237,6 @@ export default function Hero() {
           justify-content: center;
           margin-bottom: 20px;
         }
-
-        .btn-blue {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          padding: 14px 32px;
-          background: #3b82f6;
-          color: #fff;
-          font-family: var(--font-body);
-          font-size: 14px;
-          font-weight: 700;
-          border: none;
-          border-radius: 8px;
-          cursor: pointer;
-          text-decoration: none;
-          transition: all 0.25s ease;
-          box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
-          white-space: nowrap;
-        }
-
-        .btn-blue:hover {
-          background: #60a5fa;
-          transform: translateY(-2px);
-          box-shadow: 0 0 35px rgba(59, 130, 246, 0.6);
-        }
-
-        .btn-blue:active { transform: translateY(0); }
 
         /* ── Infinite Marquee Gallery ── */
         .hero-gallery-wrapper {

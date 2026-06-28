@@ -132,14 +132,34 @@ html, body {
   box-shadow: 0 0 20px var(--teal-glow);
   white-space: nowrap;
 }
-
-.btn-teal:hover {
-  background: #1afce5;
-  transform: translateY(-2px);
-  box-shadow: 0 0 35px rgba(0, 245, 212, 0.5);
-}
-
+.btn-teal:hover { background: #1afce5; transform: translateY(-2px); box-shadow: 0 0 35px rgba(0, 245, 212, 0.5); }
 .btn-teal:active { transform: translateY(0); }
+
+.btn-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: #8217AC;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 20px rgba(130, 23, 172, 0.4);
+  white-space: nowrap;
+}
+.btn-brand:hover {
+  background: #a222d4;
+  transform: translateY(-2px);
+  box-shadow: 0 0 35px rgba(130, 23, 172, 0.6);
+}
+.btn-brand:active { transform: translateY(0); }
 
 .btn-outline {
   display: inline-flex;

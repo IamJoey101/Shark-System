@@ -66,22 +66,13 @@ export default function Navbar() {
           {navLinks.map((link) => (
             <a key={link.name} href={link.href} className="nav-link">
               {link.name}
-              <svg
-                className="nav-chevron"
-                width="10"
-                height="10"
-                viewBox="0 0 10 10"
-                fill="none"
-              >
-                <path d="M2 4l3 3 3-3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
             </a>
           ))}
         </div>
 
         {/* === CTA — far right === */}
         <div className="cta-wrapper">
-          <a href="#contact" className="navbar-cta-btn">
+          <a href="#contact" className="btn-brand">
             Get a Quote
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
               <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -108,7 +99,7 @@ export default function Navbar() {
             </div>
           ))}
           <div className="mobile-nav-item" style={{ marginTop: "32px" }}>
-            <a href="#contact" className="btn-teal" onClick={handleLinkClick} style={{ minWidth: "200px", justifyContent: "center" }}>
+            <a href="#contact" className="btn-brand" onClick={handleLinkClick} style={{ minWidth: "200px", justifyContent: "center" }}>
               Get a Quote
             </a>
           </div>
@@ -175,40 +166,11 @@ export default function Navbar() {
           background: rgba(255, 255, 255, 0.05);
         }
 
-        .nav-chevron {
-          color: currentColor;
-          opacity: 0.5;
-          flex-shrink: 0;
-          transition: transform 0.2s ease;
-        }
-        .nav-link:hover .nav-chevron { transform: rotate(180deg); opacity: 0.8; }
-
         /* CTA */
         .cta-wrapper {
           display: flex;
           justify-content: flex-end;
           align-items: center;
-        }
-
-        .navbar-cta-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          padding: 9px 20px;
-          font-size: 13px;
-          font-weight: 700;
-          color: #000;
-          background: #00f5d4;
-          border-radius: 8px;
-          text-decoration: none;
-          letter-spacing: 0.01em;
-          transition: all 0.25s ease;
-          white-space: nowrap;
-        }
-        .navbar-cta-btn:hover {
-          background: #fff;
-          transform: translateY(-1px);
-          box-shadow: 0 4px 20px rgba(0, 245, 212, 0.3);
         }
 
         /* Hamburger */

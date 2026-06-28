@@ -93,14 +93,14 @@ html, body {
 .font-display { font-family: var(--font-display); }
 
 .gradient-teal-purple {
-  background: linear-gradient(135deg, var(--teal) 0%, var(--purple) 100%);
+  background: linear-gradient(135deg, #101281 0%, #8217AC 33%, #4C0887 66%, #DEDFEB 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .gradient-teal {
-  background: linear-gradient(135deg, var(--teal) 0%, #00b8d9 100%);
+  background: linear-gradient(135deg, #101281 0%, #8217AC 33%, #4C0887 66%, #DEDFEB 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -183,7 +183,7 @@ html, body {
 }
 
 .card-highlight {
-  background: linear-gradient(135deg, rgba(0,245,212,0.08) 0%, rgba(168,85,247,0.08) 100%);
+  background: linear-gradient(135deg, rgba(16,18,129,0.15) 0%, rgba(130,23,172,0.15) 33%, rgba(76,8,135,0.15) 66%, rgba(222,223,235,0.05) 100%);
   border: 1px solid var(--border-teal);
   border-radius: var(--radius-md);
   box-shadow: 0 0 40px rgba(0, 245, 212, 0.12), 0 8px 32px rgba(0,0,0,0.4);

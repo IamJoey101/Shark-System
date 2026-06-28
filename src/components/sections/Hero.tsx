@@ -213,7 +213,7 @@ export default function Hero() {
         }
 
         .gradient-blue-purple {
-          background: linear-gradient(135deg, #3b82f6 0%, #a855f7 100%);
+          background: linear-gradient(135deg, #101281 0%, #8217AC 33%, #4C0887 66%, #DEDFEB 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;

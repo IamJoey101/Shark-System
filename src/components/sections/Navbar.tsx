@@ -56,8 +56,6 @@ export default function Navbar() {
           <Image
             src={sharkLogo}
             alt="Shark Systems Logo"
-            width={200}
-            height={56}
             priority
             className="logo-img"
           />
@@ -124,7 +122,7 @@ export default function Navbar() {
           left: 0;
           right: 0;
           height: 68px;
-          background: rgba(5, 5, 15, 0.9);
+          background: rgba(5, 5, 15, 0.08);
           backdrop-filter: blur(20px);
           -webkit-backdrop-filter: blur(20px);
           border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -148,7 +146,7 @@ export default function Navbar() {
           object-fit: contain;
           width: auto !important;
           height: auto !important;
-          max-height: 52px;
+          max-height: 38px;
         }
 
         /* Center nav */

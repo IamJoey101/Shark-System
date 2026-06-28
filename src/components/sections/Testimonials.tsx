@@ -99,10 +99,9 @@ export default function Testimonials() {
         }
 
         .testimonials-glow {
-          position: absolute; width: 600px; height: 300px; border-radius: 50%;
-          background: rgba(0,245,212,0.05); filter: blur(100px);
-          top: 50%; left: 50%; transform: translate(-50%, -50%);
-          pointer-events: none;
+          position: absolute; width: 600px; height: 600px; border-radius: 50%;
+          background: rgba(130, 23, 172, 0.08); filter: blur(100px);
+          top: -150px; left: -150px; pointer-events: none;
         }
 
         .testimonials-container {

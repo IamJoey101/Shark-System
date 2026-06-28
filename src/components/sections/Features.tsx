@@ -79,7 +79,7 @@ export default function Features() {
 
   return (
     <section className="features-section" id="features" ref={sectionRef}>
-      <div className="features-glow-teal" />
+      <div className="features-glow-brand" />
       <div className="features-glow-purple" />
 
       <div className="features-container">
@@ -137,15 +137,15 @@ export default function Features() {
           overflow: hidden;
         }
 
-        .features-glow-teal {
-          position: absolute; width: 400px; height: 400px; border-radius: 50%;
-          background: rgba(0,245,212,0.06); filter: blur(100px);
-          top: 10%; left: -100px; pointer-events: none;
+        .features-glow-brand {
+          position: absolute; width: 600px; height: 600px; border-radius: 50%;
+          background: rgba(130, 23, 172, 0.08); filter: blur(100px);
+          top: -150px; right: -150px; pointer-events: none;
         }
         .features-glow-purple {
-          position: absolute; width: 400px; height: 400px; border-radius: 50%;
-          background: rgba(168,85,247,0.06); filter: blur(100px);
-          bottom: 10%; right: -100px; pointer-events: none;
+          position: absolute; width: 500px; height: 500px; border-radius: 50%;
+          background: rgba(76, 8, 135, 0.12); filter: blur(100px);
+          bottom: 100px; left: -100px; pointer-events: none;
         }
 
         .features-container {

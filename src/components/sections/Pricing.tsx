@@ -64,7 +64,7 @@ const tiers = [
 export default function Pricing() {
   return (
     <section className="pricing-section" id="pricing">
-      <div className="pricing-glow-teal" />
+      <div className="pricing-glow-brand" />
       <div className="pricing-glow-purple" />
 
       <div className="pricing-container">
@@ -142,7 +142,7 @@ export default function Pricing() {
 
               <a
                 href="#contact"
-                className={tier.highlighted ? "btn-teal" : "btn-outline"}
+                className={tier.highlighted ? "btn-brand" : "btn-outline"}
                 style={{ width: "100%", justifyContent: "center", marginTop: "auto" }}
               >
                 {tier.cta}
@@ -160,15 +160,15 @@ export default function Pricing() {
           overflow: hidden;
         }
 
-        .pricing-glow-teal {
-          position: absolute; width: 400px; height: 400px; border-radius: 50%;
-          background: rgba(0,245,212,0.06); filter: blur(100px);
-          bottom: 0; left: 0; pointer-events: none;
+        .pricing-glow-brand {
+          position: absolute; width: 600px; height: 600px; border-radius: 50%;
+          background: rgba(130, 23, 172, 0.08); filter: blur(100px);
+          top: -100px; left: -100px; pointer-events: none;
         }
         .pricing-glow-purple {
-          position: absolute; width: 400px; height: 400px; border-radius: 50%;
-          background: rgba(168,85,247,0.06); filter: blur(100px);
-          top: 0; right: 0; pointer-events: none;
+          position: absolute; width: 500px; height: 500px; border-radius: 50%;
+          background: rgba(76, 8, 135, 0.12); filter: blur(100px);
+          bottom: 100px; right: -100px; pointer-events: none;
         }
 
         .pricing-container {

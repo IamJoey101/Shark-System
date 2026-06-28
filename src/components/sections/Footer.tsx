@@ -73,7 +73,7 @@ export default function Footer() {
               Let&apos;s turn your vision into a system that works 24/7.
             </p>
           </div>
-          <a href="#contact" className="btn-teal">Get a Quote</a>
+          <a href="#contact" className="btn-brand">Get a Quote</a>
         </div>
       </div>
 
@@ -130,10 +130,9 @@ export default function Footer() {
         }
 
         .footer-glow {
-          position: absolute; width: 500px; height: 200px; border-radius: 50%;
-          background: rgba(0,245,212,0.05); filter: blur(80px);
-          top: 0; left: 50%; transform: translateX(-50%);
-          pointer-events: none;
+          position: absolute; width: 600px; height: 600px; border-radius: 50%;
+          background: rgba(130, 23, 172, 0.08); filter: blur(100px);
+          bottom: -150px; left: -150px; pointer-events: none;
         }
 
         /* CTA bar */

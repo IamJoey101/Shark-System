@@ -37,7 +37,7 @@ export default function Contact() {
 
   return (
     <section className="contact-section" id="contact">
-      <div className="contact-glow-teal" />
+      <div className="contact-glow-brand" />
       <div className="contact-glow-purple" />
 
       <div className="contact-container">

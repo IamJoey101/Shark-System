@@ -107,7 +107,6 @@ export default function Company() {
           align-items: center;
           justify-content: space-between;
           background: #0b0c1b;
-          border: 1px solid rgba(130, 23, 172, 0.15);
           border-radius: 24px;
           padding: 60px 80px;
           overflow: hidden;

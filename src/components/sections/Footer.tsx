@@ -4,26 +4,13 @@ import React from "react";
 import Image from "next/image";
 import sharkLogo from "@/../public/sharkLogoFooter.png";
 
-const footerLinks = {
-  Services: [
-    { label: "Website Design", href: "#services" },
-    { label: "E-Commerce", href: "#services" },
-    { label: "Landing Pages", href: "#services" },
-    { label: "AI Chatbots", href: "#services" },
-  ],
-  Company: [
-    { label: "Our Mission", href: "#company" },
-    { label: "Features", href: "#features" },
-    { label: "Testimonials", href: "#testimonials" },
-    { label: "Pricing", href: "#pricing" },
-  ],
-  Resources: [
-    { label: "Automation Guide", href: "#resources" },
-    { label: "Notion Template", href: "#resources" },
-    { label: "Growth Framework", href: "#resources" },
-    { label: "Get in Touch", href: "#contact" },
-  ],
-};
+const footerLinks = [
+  { label: "Services", href: "#services" },
+  { label: "Features", href: "#features" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Testimonials", href: "#testimonials" },
+  { label: "Contact", href: "#contact" },
+];
 
 const socials = [
   {
@@ -95,19 +82,17 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Links cols */}
-          {Object.entries(footerLinks).map(([col, links]) => (
-            <div key={col} className="footer-col">
-              <h4 className="footer-col-heading">{col}</h4>
-              <ul className="footer-col-list">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    <a href={link.href} className="footer-link">{link.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {/* Quick Links col */}
+          <div className="footer-col">
+            <h4 className="footer-col-heading">Quick Links</h4>
+            <ul className="footer-col-list">
+              {footerLinks.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} className="footer-link">{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         {/* Bottom row */}
@@ -177,7 +162,7 @@ export default function Footer() {
           margin: 0 auto;
           padding: 64px 0 40px;
           display: grid;
-          grid-template-columns: 2fr 1fr 1fr 1fr;
+          grid-template-columns: 2fr 1fr;
           gap: 48px;
         }
 
@@ -215,9 +200,9 @@ export default function Footer() {
           transition: all 0.25s ease;
         }
         .social-link:hover {
-          color: #00f5d4;
-          background: rgba(0,245,212,0.08);
-          border-color: rgba(0,245,212,0.25);
+          color: #a222d4;
+          background: rgba(130, 23, 172, 0.12);
+          border-color: rgba(130, 23, 172, 0.35);
         }
 
         .footer-col-heading {
@@ -242,7 +227,7 @@ export default function Footer() {
           text-decoration: none;
           transition: color 0.25s ease;
         }
-        .footer-link:hover { color: #00f5d4; }
+        .footer-link:hover { color: #a222d4; }
 
         .footer-bottom {
           width: 90%;

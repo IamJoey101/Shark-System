@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 export default function Company() {
@@ -32,33 +33,18 @@ export default function Company() {
             </a>
           </div>
 
-          {/* Right SVG Icon (Mimicking the reference geometric glowing icon) */}
+          {/* Right Visual */}
           <div className="card-visual">
-            <svg width="220" height="220" viewBox="0 0 200 200" fill="none" className="geometric-icon">
-              <defs>
-                <linearGradient id="grad-outer" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#101281" />
-                  <stop offset="50%" stopColor="#8217AC" />
-                  <stop offset="100%" stopColor="#4C0887" />
-                </linearGradient>
-                <linearGradient id="grad-inner" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#a222d4" />
-                  <stop offset="100%" stopColor="#DEDFEB" />
-                </linearGradient>
-                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feGaussianBlur stdDeviation="15" result="blur" />
-                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                </filter>
-              </defs>
-
-        
-              {/* Center 4-point star */}
-              <path
-                d="M 100 40 Q 100 100 160 100 Q 100 100 100 160 Q 100 100 40 100 Q 100 100 100 40 Z"
-                fill="url(#grad-inner)"
-                filter="url(#glow)"
+            <div className="geometric-icon">
+              <Image
+                src="/image.png"
+                alt="Shark Systems team"
+                width={340}
+                height={260}
+                style={{ objectFit: "contain", width: "100%", height: "auto" }}
+                priority
               />
-            </svg>
+            </div>
           </div>
         </motion.div>
       </div>
@@ -108,9 +94,14 @@ export default function Company() {
         .company-wide-card *,
         .company-wide-card *::before,
         .company-wide-card *::after {
+          box-sizing: border-box;
+        }
+
+        .company-wide-card h2,
+        .company-wide-card p,
+        .company-wide-card div {
           border: none;
           outline: none;
-          box-sizing: border-box;
         }
 
         .card-bg-gradient {

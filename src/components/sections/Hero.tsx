@@ -3,49 +3,37 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import webDesignImg from "@/../public/hero_web_design.png";
-import ecommerceImg from "@/../public/hero_ecommerce.png";
-import landingImg from "@/../public/hero_landing_page.png";
-import aiImg from "@/../public/hero_ai.png";
-import consultancyImg from "@/../public/hero_consultancy.png";
-import automationImg from "@/../public/hero_automation.png";
 
 const serviceImages = [
   {
-    src: aiImg,
-    alt: "AI & Machine Learning",
-    label: "AI Solutions",
-    color: "#3b82f6",
-  },
-  {
-    src: webDesignImg,
+    src: "/hero_web_design.png",
     alt: "Website Design & Development",
     label: "Web Design",
-    color: "#3b82f6",
+    color: "#8217AC",
   },
   {
-    src: ecommerceImg,
+    src: "/ecommerce.png",
     alt: "E-Commerce Platform Development",
     label: "E-Commerce",
-    color: "#a855f7",
+    color: "#4C0887",
   },
   {
-    src: landingImg,
+    src: "/LandingPage.png",
     alt: "Landing Page Design",
     label: "Landing Pages",
-    color: "#3b82f6",
+    color: "#8217AC",
   },
   {
-    src: consultancyImg,
-    alt: "IT Consultancy & Strategy",
-    label: "IT Consultancy",
-    color: "#a855f7",
+    src: "/UIUX.png",
+    alt: "UI/UX Design",
+    label: "UI/UX Design",
+    color: "#4C0887",
   },
   {
-    src: automationImg,
+    src: "/AI Automation.png",
     alt: "Business Workflow Automation",
     label: "Automation",
-    color: "#3b82f6",
+    color: "#8217AC",
   },
 ];
 

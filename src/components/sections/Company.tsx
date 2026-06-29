@@ -157,7 +157,7 @@ export default function Company() {
         }
 
         .geometric-icon {
-          animation: float-icon 6s ease-in-out infinite;
+          /* static – no animation */
         }
 
         @keyframes float-icon {

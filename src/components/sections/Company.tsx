@@ -51,17 +51,7 @@ export default function Company() {
                 </filter>
               </defs>
 
-              {/* Left bracket */}
-              <path
-                d="M 60 40 L 20 100 L 60 160 L 80 145 L 45 100 L 80 55 Z"
-                fill="url(#grad-outer)"
-              />
-              {/* Right bracket */}
-              <path
-                d="M 140 40 L 180 100 L 140 160 L 120 145 L 155 100 L 120 55 Z"
-                fill="url(#grad-outer)"
-              />
-              
+        
               {/* Center 4-point star */}
               <path
                 d="M 100 40 Q 100 100 160 100 Q 100 100 100 160 Q 100 100 40 100 Q 100 100 100 40 Z"
@@ -107,10 +97,20 @@ export default function Company() {
           align-items: center;
           justify-content: space-between;
           background: #0b0c1b;
+          border: none;
+          outline: none;
           border-radius: 24px;
           padding: 60px 80px;
           overflow: hidden;
           box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .company-wide-card *,
+        .company-wide-card *::before,
+        .company-wide-card *::after {
+          border: none;
+          outline: none;
+          box-sizing: border-box;
         }
 
         .card-bg-gradient {
